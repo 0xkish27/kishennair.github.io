@@ -1,5 +1,10 @@
 # Teaser toolkit
 
+**The film (current):** `python3 tools/teaser/cut2.py footage work out.mp4 wide|tall` cuts real footage to the beat of an original
+75 bpm score (`score2.py`), from the shot list in `cut2.json` (source, start, beats, speed, vertical focus `x`, embers/mist, titles).
+Widescreen renders a 2.39:1 letterboxed master; tall renders 1080x1920 for Reels and TikTok. Extra Mixkit clips used:
+41774 (silhouettes with torches), 46804 (hands), 2401 (couple under arches), 17291 (rain on a crossing), 22167 (lantern), 27749 (skyline).
+
 Cuts the vertical Arcanum teaser from generated clips, or from still images brought to life.
 
 **From real footage:** put the source clips in a folder (paths in `footage` in `timeline.json`, relative to it) and run
