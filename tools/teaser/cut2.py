@@ -8,6 +8,8 @@ src, work, out = sys.argv[1:4]; fmt = sys.argv[4] if len(sys.argv) > 4 else 'wid
 os.makedirs(work, exist_ok=True)
 W, H = (1920, 1080) if fmt == 'wide' else (1080, 1920)
 FPS, BEAT = C['fps'], 60 / C['bpm']
+LOOKS = {'day': 'eq=contrast=1.06:saturation=0.92:gamma=0.98,colorbalance=rs=0.02:bs=-0.015',
+         'dusk': 'eq=contrast=1.1:saturation=0.86:gamma=0.95,colorbalance=rs=0.06:gs=-0.015:bs=-0.01:rm=0.04:bm=-0.02'}
 LOOK = ('eq=contrast=1.12:brightness=-0.03:saturation=0.8:gamma=0.94,'
         'colorbalance=rs=0.1:gs=-0.03:bs=-0.02:rm=0.07:gm=-0.025:bm=-0.035:rh=0.04:bh=-0.02')
 def run(args): subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', *args], check=True)
@@ -22,7 +24,7 @@ for i, sh in enumerate(C['shots']):
         frame = f"scale=-2:{H}:flags=lanczos,crop={W}:{H}:x='(iw-ow)*{sh.get('x', .5)}':y=0"
     slow = f",setpts=PTS/{sp},minterpolate=fps={FPS}:mi_mode=blend" if sp != 1 else ''
     ins = ['-ss', str(sh['ss']), '-t', str(need), '-i', os.path.join(src, sh['src'])]
-    f = [f"[0:v]fps={FPS}{slow},{frame},scale=w='trunc({W}*{z}/2)*2':h='trunc({H}*{z}/2)*2':eval=frame:flags=bicubic,crop={W}:{H},setsar=1,{LOOK}[b0]"]
+    f = [f"[0:v]fps={FPS}{slow},{frame},scale=w='trunc({W}*{z}/2)*2':h='trunc({H}*{z}/2)*2':eval=frame:flags=bicubic,crop={W}:{H},setsar=1,{LOOKS.get(sh.get('look'), LOOK)}[b0]"]
     last, k = 'b0', 1
     for name in ('embers', 'mist'):
         op = sh.get(name, 0)
@@ -43,7 +45,7 @@ body = os.path.join(work, 'body.mp4'); run(['-f', 'concat', '-safe', '0', '-i', 
 # titles and end card, rendered in the site fonts at this size
 cues = []
 for c in C['titles']:
-    s0 = segs[c['from']][1]; cues.append({'t0': s0 + c['beats'][0] * BEAT, 't1': s0 + c['beats'][1] * BEAT, 'pos': 'center', 'label': '', 'text': c['text']})
+    s0 = segs[c['from']][1]; cues.append({'t0': s0 + c['beats'][0] * BEAT, 't1': s0 + c['beats'][1] * BEAT, 'pos': c.get('pos', 'center'), 'label': '', 'text': c['text']})
 tl = os.path.join(work, 'timeline.json'); json.dump({'cues': cues}, open(tl, 'w'))
 subprocess.run(['node', os.path.join(HERE, 'titles.cjs'), work], check=True, env={**os.environ, 'TIMELINE': tl, 'TW': str(W), 'TH': str(H), 'TSTYLE': 'quiet'}, stdout=subprocess.DEVNULL)
 subprocess.run([sys.executable, os.path.join(HERE, 'score2.py'), os.path.join(work, 'score.wav'), json.dumps({'beat': BEAT, 'cuts': [s for _, s, _ in segs], 'end': cut_end, 'total': total, 'titles': [q['t0'] for q in cues]})], check=True)
