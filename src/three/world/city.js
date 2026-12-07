@@ -61,13 +61,12 @@ export function buildCity(scene, U, low, ceiling = () => 1e9){
           float lit = step(1. - vS.y, r);
           lit = mix(lit, step(1. - vS.y, h21(cell * 1.3 + floor(uTime * .08 + r * 20.))), step(.94, r));   // a few windows switch on and off
           vec3 wc = vS.z < .72 ? vec3(1.7, 1.08, .58) : (vS.z < .92 ? vec3(.7, .95, 1.7) : vec3(1.8, .32, .28));
-          wc *= .5 + .9 * h21(cell + 3.3);
+          wc *= .3 + .5 * h21(cell + 3.3);
           float far = smoothstep(110., 360., dist);
           col += mix(wc * lit * win, wc * vS.y * .2, far);
           col += vec3(.018, .018, .03) * win * (1. - lit) * (1. - far);
           col += vec3(.3, .09, .035) * exp(-vW.y * .45) * .55;                                         // street light on the ground floor
-          col += vec3(.5, .09, .08) * smoothstep(vTop - .22, vTop, vW.y) * .35;                         // a faint red rim on the roof line
-        } else col = vec3(.005, .004, .008) + vec3(.03, .006, .008) * h21(floor(vW.xz));
+                  } else col = vec3(.005, .004, .008) + vec3(.03, .006, .008) * h21(floor(vW.xz));
         gl_FragColor = vec4(applyFog(col, vW), 1.);
       }`
   });
@@ -76,7 +75,7 @@ export function buildCity(scene, U, low, ceiling = () => 1e9){
   const tops = [];
   lots.forEach(([x, z, w, dd, h], i) => {
     m4.compose(p.set(x, 0, z), q, s.set(w, h, dd)); city.setMatrixAt(i, m4);
-    seeds[i * 3] = R(); seeds[i * 3 + 1] = .14 + R() * .3 + (h > 18 ? .1 : 0); seeds[i * 3 + 2] = R();
+    seeds[i * 3] = R(); seeds[i * 3 + 1] = .05 + R() * .12 + (h > 18 ? .05 : 0); seeds[i * 3 + 2] = R();
     if (h > 17) tops.push([x, h + .4, z]);
   });
   box.setAttribute('aSeed', new THREE.InstancedBufferAttribute(seeds, 3));
@@ -111,7 +110,7 @@ export function buildCity(scene, U, low, ceiling = () => 1e9){
 
   /* ---------------- traffic: head and tail lights flowing along every road ---------------- */
   const roads = []; for (let k = -EXTENT; k <= EXTENT; k += ROAD) roads.push(k);
-  const perRoad = low ? 9 : 16, carCount = roads.length * 2 * perRoad * 2;
+  const perRoad = low ? 4 : 6, carCount = roads.length * 2 * perRoad * 2;
   const car = new Float32Array(carCount * 4), kind = new Float32Array(carCount), cpos = new Float32Array(carCount * 3);
   let ci = 0;
   roads.forEach(k => [0, 1].forEach(axis => [-1, 1].forEach(dir => { for (let i = 0; i < perRoad; i++){
@@ -126,7 +125,7 @@ export function buildCity(scene, U, low, ceiling = () => 1e9){
         vec3 p = aCar.w < .5 ? vec3(aCar.x, .5, s) : vec3(s, .5, aCar.x);
         vec4 mv = viewMatrix * vec4(p, 1.); float d = -mv.z;
         gl_PointSize = clamp(uPx * 2.4 / d * 40., 1., 9.); gl_Position = projectionMatrix * mv;
-        vC = aKind > .5 ? vec3(2.4, 2., 1.5) : vec3(2.8, .28, .14); vF = exp(-d * .006) * (1. - smoothstep(${EXTENT - 30}., ${EXTENT}., abs(s))); }`,
+        vC = aKind > .5 ? vec3(1.2, 1., .75) : vec3(1.4, .14, .07); vF = exp(-d * .006) * (1. - smoothstep(${EXTENT - 30}., ${EXTENT}., abs(s))); }`,
     fragmentShader: `varying vec3 vC; varying float vF; void main(){ float r = length(gl_PointCoord - .5); gl_FragColor = vec4(vC * smoothstep(.5, 0., r) * vF, 1.); }`
   }));
   traffic.frustumCulled = false; scene.add(traffic);
@@ -143,8 +142,8 @@ export function buildCity(scene, U, low, ceiling = () => 1e9){
     fragmentShader: `uniform float uTime; varying vec2 vUv; varying vec3 vW; ${NOISE} ${FOG}
       void main(){ float e = abs(vUv.x * 2. - 1.);
         float flow = n3(vec3(vUv.x * 4., vUv.y * 90. - uTime * 1.6, uTime * .2));
-        vec3 col = vec3(.01, .04, .16) + vec3(.15, .5, 2.2) * pow(flow, 3.) * .9;
-        col += vec3(.35, .8, 2.6) * smoothstep(.82, 1., e) * (.7 + .3 * sin(vUv.y * 400. + uTime * 2.));    // the blue lights along the banks
+        vec3 col = vec3(.006, .02, .07) + vec3(.1, .3, 1.1) * pow(flow, 3.) * .6;
+        col += vec3(.2, .45, 1.3) * smoothstep(.82, 1., e) * (.7 + .3 * sin(vUv.y * 400. + uTime * 2.));    // the blue lights along the banks
         gl_FragColor = vec4(applyFog(col, vW), 1.); }`
   }));
   scene.add(river);
@@ -154,7 +153,7 @@ export function buildCity(scene, U, low, ceiling = () => 1e9){
   tops.forEach(([x, y, z]) => { pts.push(x, y, z); pcol.push(3, .2, .15); pkind.push(1); });
   for (let i = 0; i < 90; i++){ const z = KL.alor[1] - 16 + i * .36; [-1.6, 1.6].forEach(o => { pts.push(KL.alor[0] + o + (R() - .5) * .3, 2.2 + R() * 1.4, z); pcol.push(2.6, .7 + R() * .5, .25); pkind.push(2); }); }
   rp.forEach((pt, i) => { if (i % 2) return; pts.push(pt.x + (R() - .5) * 8, 1 + R() * 4, pt.z); pcol.push(.4, .9, 2.4); pkind.push(3); });
-  const motes = low ? 700 : 1500;
+  const motes = low ? 250 : 500;
   for (let i = 0; i < motes; i++){ pts.push((R() - .5) * 340, 2 + R() * 100, (R() - .5) * 420 + 20); const w = R(); pcol.push(w < .6 ? 1.8 : .9, w < .6 ? 1.2 : .7, w < .6 ? .7 : 1.8); pkind.push(4); }
   const pg = new THREE.BufferGeometry();
   pg.setAttribute('position', new THREE.Float32BufferAttribute(pts, 3)); pg.setAttribute('aCol', new THREE.Float32BufferAttribute(pcol, 3)); pg.setAttribute('aKind', new THREE.Float32BufferAttribute(pkind, 1)); pg.setAttribute('aId', new THREE.Float32BufferAttribute(pkind.map((_, i) => i), 1));
@@ -186,22 +185,7 @@ export function buildCity(scene, U, low, ceiling = () => 1e9){
     fragmentShader: `varying vec3 vP; void main(){ float band = step(.05, vP.y) * step(vP.y, .45) * step(.25, fract(vP.z * 1.4)); gl_FragColor = vec4(vec3(.04, .03, .05) + vec3(2.4, 1.7, 1.) * band, 1.); }` });
   for (let i = 0; i < 3; i++){ const c = new THREE.Mesh(new THREE.BoxGeometry(1.5, 1.3, 4.6), tMat); scene.add(c); train.push(c); }
 
-  /* ---------------- Bukit Bintang's giant screens ---------------- */
-  const sMat = new THREE.ShaderMaterial({ side: THREE.DoubleSide, uniforms: { uTime: U.uTime },
-    vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }`,
-    fragmentShader: `uniform float uTime; varying vec2 vUv; void main(){ float t = uTime * .25; vec3 a = vec3(1.6, .2, .9), b = vec3(.2, .9, 1.8), c = vec3(1.9, .9, .3);
-      float k = .5 + .5 * sin(vUv.x * 3. + t * 2. + sin(vUv.y * 4. + t)); vec3 col = mix(mix(a, b, k), c, .5 + .5 * sin(t * .7 + vUv.y * 2.));
-      col *= .55 + .45 * step(.5, fract(vUv.y * 60.)); gl_FragColor = vec4(col * .9, 1.); }` });
-  [[KL.bintang[0] - 8, 9, KL.bintang[1] + 2, 9, 6, .3], [KL.bintang[0] + 6, 12, KL.bintang[1] - 7, 7, 9, -1.1], [KL.bintang[0] + 2, 7, KL.bintang[1] + 12, 10, 5, 2.6]].forEach(([x, y, z, w, h, ry]) => {
-    const scr = new THREE.Mesh(new THREE.PlaneGeometry(w, h), sMat); scr.position.set(x, y, z); scr.rotation.y = ry; scene.add(scr);
-  });
-
-  /* ---------------- Saloma Link: a bridge whose light keeps changing colour ---------------- */
-  const sal = new THREE.CatmullRomCurve3([new THREE.Vector3(KL.saloma[0] - 14, 2, KL.saloma[1] + 4), new THREE.Vector3(KL.saloma[0], 9, KL.saloma[1]), new THREE.Vector3(KL.saloma[0] + 14, 2, KL.saloma[1] - 4)]);
-  const salMesh = new THREE.Mesh(new THREE.TubeGeometry(sal, 60, .9, 8, false), new THREE.ShaderMaterial({ uniforms: { uTime: U.uTime },
-    vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }`,
-    fragmentShader: `uniform float uTime; varying vec2 vUv; void main(){ vec3 c = .5 + .5 * cos(6.283 * (vUv.x * .6 + uTime * .08 + vec3(0., .33, .67))); gl_FragColor = vec4(c * 2. * (.6 + .4 * step(.5, fract(vUv.x * 40.))), 1.); }` }));
-  scene.add(salMesh);
+  // (the Bukit Bintang screens and the colour-changing Saloma Link were removed: too bright and busy)
 
   return {
     update(t){

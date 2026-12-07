@@ -25,7 +25,7 @@ function litMat(U, mode, base, glow){
           float u = abs(vL.z) > abs(vL.x) * .6 ? vW.x : vW.z;
           float f = fract(u / 1.6), g = fract(vW.y / 2.4);
           float arch = step(.3, f) * step(f, .7) * step(.15, g) * step(g, .7) * step(length(vec2((f - .5) * 2.4, (g - .55) * 1.6)), 1.);
-          col += uGlow * (.25 + .6 * exp(-vW.y * .16)) + vec3(1.6, .9, .38) * arch * .45;
+          col += uGlow * (.25 + .6 * exp(-vW.y * .16)) + vec3(1.6, .9, .38) * arch * .2;
         } else col += uGlow;                   // plain glow: domes, caps, spires
         gl_FragColor = vec4(applyFog(col, vW), 1.);
       }`
@@ -43,8 +43,8 @@ export function buildSkyline(scene, U){
   const add = (geo, mat, x, y, z) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); scene.add(m); return m; };
 
   /* Petronas Twin Towers */
-  const steel = litMat(U, 0, [.02, .022, .03], [1.15, 1.3, 1.7]);
-  const glowW = litMat(U, 4, [0, 0, 0], [2.6, 2.6, 3]);
+  const steel = litMat(U, 0, [.02, .022, .03], [.62, .7, .9]);
+  const glowW = litMat(U, 4, [0, 0, 0], [1.3, 1.3, 1.5]);
   const [px, pz] = KL.petronas;
   [-7.5, 7.5].forEach(o => {
     let y = 0;
@@ -71,7 +71,7 @@ export function buildSkyline(scene, U){
 
   /* Sultan Abdul Samad Building, its clock tower, and the wide field in front */
   const [sx, sz] = KL.samad;
-  const facade = litMat(U, 3, [.016, .006, .003], [.2, .08, .03]);
+  const facade = litMat(U, 3, [.012, .005, .003], [.1, .04, .016]);
   const copper = litMat(U, 4, [0, 0, 0], [.9, .45, .2]);
   add(new THREE.BoxGeometry(34, 6, 7), facade, sx, 3, sz);
   add(new THREE.BoxGeometry(3.4, 17, 3.4), facade, sx, 8.5, sz);

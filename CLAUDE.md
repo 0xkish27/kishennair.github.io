@@ -24,7 +24,7 @@ Commands: `npm run dev`, `npm run build`, `npm run preview`.
 | `data/emblems.js` | Line-art SVG icons used on cards and mirrors (`EM`, `em()`) |
 | `data/journeys.js` | `J`: the four journeys as data. Each has stops, and each stop has `tasks` |
 | `data/cards.js` | `DECKS`, `LEG` (legendaries), `SECRETS`, `SAMPLE` leaderboard couples |
-| `landing.js` | Renders the flight's chapters (opening line, one card per journey, closing view), card decks, collection, leaderboard and Keys. Every `data-open` goes through the portal dive |
+| `landing.js` | Renders the flight's chapters (opening line, one card per journey, closing view), the fixed journey switcher (`#journeyBar`, arrow keys step between stops), collection, leaderboard and Keys. Every `data-open` goes through the portal dive |
 | `three/landmarks.js` | `buildLandmark()` makes the glass-and-brass 3D landmark for each journey |
 | `three/fog.js` | Tonight's moon phase (`phase`, `illum`) and `fogBurst()`, a pulse the 3D world flares on |
 | `three/world/world.js` | **The landing page is a 3D world.** Gate (hold the 3D seal) → camera dives through clouds → scroll flies along `CAM`/`LOOK` keyframes to four portals (`PORTALS`), pausing at each chapter (`SK`/`UK` map scroll to flight). Touching a portal or any Begin button dives through it (`dive()`), then opens the journey. Pauses rendering while the game overlay is open |
@@ -73,6 +73,7 @@ To add a stop or a challenge, edit the `J` data. A new challenge type needs an e
 - Everything should feel 3D and immersive, and animations should tie back to KL (skyline, landmarks, monorail, beacons).
 - The crimson wax seal and "Break the seal" are loved. Keep them.
 - Rejected, do not bring back: horoscope or zodiac wheels and occult glyphs; childish effects (bouncing, pop, confetti, pixie dust, cursor comet trails, cartoon lanterns); alien or sci-fi styling; studded doors; anything styled as Malay or culturally themed (KL landmarks are fine); monospace "AI-looking" label fonts; numbered markers like 01 / 02 / STEP 01.
+- Restraint: Kish found the busy, bright version messy. Keep bloom low (world .42, relic .55), lit windows sparse, no rainbow or billboard effects, small dark portals, and short copy. Prefer one clear action per screen.
 - Kish prefers short, direct replies and wants Claude to just proceed rather than ask clarifying questions.
 
 ## Prototype limits

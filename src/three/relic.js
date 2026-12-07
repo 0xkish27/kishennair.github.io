@@ -33,7 +33,7 @@ function createRelic(){
   const dust=new T.Points(pg,new T.PointsMaterial({size:.03,color:0xfff2d0,transparent:true,opacity:.85,blending:T.AdditiveBlending,depthWrite:false})); scene.add(dust);
   const useComp=true;
   let composer=null, bloom=null;
-  if(useComp){ composer=new EffectComposer(renderer); composer.addPass(new RenderPass(scene,cam)); bloom=new UnrealBloomPass(new T.Vector2(256,256),.95,.6,.24); composer.addPass(bloom); }
+  if(useComp){ composer=new EffectComposer(renderer); composer.addPass(new RenderPass(scene,cam)); bloom=new UnrealBloomPass(new T.Vector2(256,256),.55,.5,.38); composer.addPass(bloom); }
   const CFG={lantern:'#FFB65C',starfall:'#9FB0FF',feast:'#FF7A86',echo:'#7FD6C8'};
   let parts={}, accent=new T.Color('#C8443F'), kind='';
   function clear(){ while(group.children.length){ const c=group.children.pop(); c.traverse(o=>{ if(o.geometry) o.geometry.dispose(); if(o.material) o.material.dispose(); }); } parts={}; }
@@ -61,7 +61,7 @@ function createRelic(){
     animateLandmark(parts,s);
     if(parts.heart) parts.heart.scale.setScalar(1+.14*Math.sin(s*2.2)+kick*1.5);
     core.intensity=5+resT*2.2+2*Math.sin(s*(2.2+resT*.4))+kick*30; core.color.copy(accent).lerp(red,Math.min(1,shake*1.6));
-    if(bloom) bloom.strength=1+resT*.32+kick*2.4+shake*.8;
+    if(bloom) bloom.strength=.55+resT*.2+kick*1.2+shake*.4;
     dust.rotation.y=s*(.05+resT*.05); dust.scale.setScalar(1+kick*.45);
     composer?composer.render():renderer.render(scene,cam);
   }

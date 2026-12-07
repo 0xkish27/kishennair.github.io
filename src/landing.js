@@ -41,6 +41,7 @@ export function renderKeys(){
   });
 }
 export function renderDecks(){
+  if(!$('#deckList')) return;
   $('#deckList').innerHTML = DECKS.map(([k,n,d]) => `
     <div class="deck ${S.deck===k?'chosen':''}">
       <div class="pair">${cardHTML(k,J.lantern.name,J.lantern.stops[0],'1 of 5',190,'hoverflip')}</div>
@@ -58,14 +59,14 @@ function renderChapters(){
       <p class="sc">kuala lumpur · after dark</p>
       <h1><span>Some doors</span><span>only open</span><span><em>for two.</em></span></h1>
       <p class="lede">The city you know has a second face. Four doors are open tonight, each hidden above a landmark. Scroll to fly to them.</p>
-      <p class="scroll-cue" aria-hidden="true"><i></i>Scroll</p>
+      <p class="scroll-cue" aria-hidden="true"><i></i>Scroll, or pick a journey below</p>
     </div>`+Object.entries(J).sort((a,b)=>PORTAL_U[a[0]]-PORTAL_U[b[0]]).map(([id,j])=>`
     <div class="chapter ch-door" data-u="${PORTAL_U[id]}" style="--c:${j.hc}">
       <div class="chapter-card">
         <div class="ch-head"><span class="ch-em" aria-hidden="true">${em(j.em,1.8)}</span><div><p class="sc" style="margin:0">${esc(j.tag.toLowerCase())}</p><h2>${esc(j.name)}</h2></div></div>
         <p class="ch-blurb">${esc(j.blurb)}</p>
-        <dl class="facts"><div><dt>Walk</dt><dd>${j.walk}</dd></div><div><dt>Time</dt><dd>${j.time}</dd></div><div><dt>Spend</dt><dd>${j.spend}</dd></div><div><dt>Difficulty</dt><dd><span class="diff">${[1,2,3,4,5].map(n=>`<i class="${n<=j.diff?'on':''}"></i>`).join('')}</span></dd></div></dl>
-        <div class="ch-foot"><button class="btn btn-gold" type="button" data-open="${id}">Step through · RM ${j.ticket}</button><span class="small">or touch the mirror</span></div>
+        <p class="ch-meta">${j.walk} walk · ${j.time} · spend ${j.spend.replace(/^RM /,"RM ")}</p>
+        <div class="ch-foot"><button class="btn btn-gold" type="button" data-open="${id}">Begin · RM ${j.ticket}</button></div>
       </div>
     </div>`).join('')+`
     <div class="chapter ch-end" data-u="1">
@@ -80,8 +81,29 @@ let diveHook=null;
 export function setDiveHook(fn){ diveHook=fn; }
 const enter=id=>{ if(diveHook) diveHook(id,()=>openApp(id)); else openApp(id); };
 
+/* a small fixed switcher that flies straight to any journey, and arrow keys that step between them */
+const STOPS=[['open','Enter',.10],['lantern','Lantern',.27],['echo','Echo',.45],['starfall','Starfall',.63],['feast','Feast',.81]];
+function scrollToStop(s){ const d=$('#descent'); if(!d) return; scrollTo({top:d.offsetTop+s*(d.offsetHeight-innerHeight),behavior:reduce?'auto':'smooth'}); }
+function initSwitcher(){
+  const d=$('#descent'); if(!d) return;
+  const bar=document.createElement('nav'); bar.id='journeyBar'; bar.setAttribute('aria-label','Journeys');
+  bar.innerHTML=STOPS.slice(1).map(([id,n,s])=>`<button type="button" data-stop="${s}" style="--c:${J[id].hc}"><i></i>${n}</button>`).join('');
+  document.body.appendChild(bar);
+  bar.addEventListener('click',e=>{ const b=e.target.closest('[data-stop]'); if(b) scrollToStop(+b.dataset.stop); });
+  const sync=()=>{ const r=d.getBoundingClientRect(), range=Math.max(1,d.offsetHeight-innerHeight), p=Math.min(1,Math.max(0,-r.top/range));
+    const inside=r.top<innerHeight*.5&&r.bottom>innerHeight*.6&&!document.documentElement.classList.contains('gated');
+    bar.classList.toggle('on',inside);
+    let best=null; STOPS.slice(1).forEach(([,,s])=>{ if(Math.abs(p-s)<.07) best=s; });
+    bar.querySelectorAll('button').forEach(b=>b.classList.toggle('now',+b.dataset.stop===best)); };
+  addEventListener('scroll',sync,{passive:true}); setInterval(sync,500); sync();
+  addEventListener('keydown',e=>{ if(document.body.classList.contains('app-open')||!bar.classList.contains('on')||e.target.closest('input,textarea')) return;
+    const r=d.getBoundingClientRect(), p=Math.min(1,Math.max(0,-r.top/Math.max(1,d.offsetHeight-innerHeight)));
+    if(e.key==='ArrowDown'||e.key==='PageDown'){ const n=STOPS.find(x=>x[2]>p+.02); if(n){ e.preventDefault(); scrollToStop(n[2]); } }
+    if(e.key==='ArrowUp'||e.key==='PageUp'){ const n=[...STOPS].reverse().find(x=>x[2]<p-.02); if(n){ e.preventDefault(); scrollToStop(n[2]); } } });
+}
+
 export function initLanding(){
-  renderChapters();
+  renderChapters(); initSwitcher();
   $('#navSound').outerHTML = soundBtn();
   const on=$('#omenName'); if(on) on.textContent=omenTonight().name;
   initTonight((gain,streak,miss)=>{

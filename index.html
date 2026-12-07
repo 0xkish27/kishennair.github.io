@@ -23,7 +23,7 @@
   <div class="wrap">
     <a class="logo" href="#top"><svg aria-hidden="true"><use href="#sigil"/></svg>ARCANUM</a>
     <nav class="nav-links" aria-label="Main">
-      <a href="#descent">Journeys</a><a href="#tonight-sec">Tonight</a><a href="#how">How it works</a><a href="#decks">The decks</a><a href="#arcana">Leaderboard</a><a href="#purse">Budget</a>
+      <a href="#descent">Journeys</a><a href="#tonight-sec">Tonight</a><a href="#season">Leaderboard</a>
       <span id="navSound"></span>
       <button class="btn btn-ghost" type="button" data-open="lantern" style="padding:10px 18px">Play a journey</button>
     </nav>
@@ -34,9 +34,9 @@
   <div class="gate-top"><p class="sc">kuala lumpur · after dark</p><p class="gate-moon">The moon tonight is <b id="moonpct">·</b>. Tonight's omen: <b id="omenName">·</b></p></div>
   <div class="gate-bottom">
     <svg class="gate-ring" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28"/><circle class="fill" cx="32" cy="32" r="28" pathLength="1"/></svg>
-    <p class="gate-cta">Press and hold the seal to enter</p>
+    <p class="gate-cta">Hold the seal to break it</p>
     <p class="gate-sub">Some doors only open for two. Sound on.</p>
-    <button class="txt-btn" type="button" id="gateEnter">Enter without breaking it</button>
+    <button class="btn btn-ghost gate-enter" type="button" id="gateEnter">Enter</button>
   </div>
 </div>
 <main id="top">
@@ -72,16 +72,6 @@
     </div>
   </section>
 
-  <section class="sec band" id="decks" aria-labelledby="decks-t">
-    <div class="wrap">
-      <div class="head">
-        <p class="sc eyebrow">the decks · pick one</p>
-        <h2 id="decks-t">Three styles of <em>magic.</em></h2>
-        <p class="lede">These are three directions for the cards players earn. Each journey gets its own exclusive set that can only be won by playing. Turn a card, then pick a style. The prototype will use it.</p>
-      </div>
-      <div class="decks" id="deckList"></div>
-    </div>
-  </section>
 
   <section class="sec band" id="arcana" aria-labelledby="arc-t">
     <div class="wrap">

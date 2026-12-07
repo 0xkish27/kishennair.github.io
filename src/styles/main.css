@@ -638,7 +638,7 @@ html.gated .nav-links a,html.gated .nav-links .btn{opacity:0;pointer-events:none
 #gate .txt-btn{pointer-events:auto;margin-top:10px;font-size:.84rem;color:var(--dim);border-bottom-color:var(--line)}
 
 /* the descent: a tall scroll track; chapters sit in a sticky full-screen layer and fade in as the camera reaches them */
-#descent{position:relative;height:900vh}
+#descent{position:relative;height:520vh}
 .chapters{position:sticky;top:0;height:100vh;height:100svh;pointer-events:none;overflow:hidden}
 .chapter{position:absolute;opacity:0;will-change:opacity,transform;pointer-events:none}
 .chapter.live{pointer-events:auto}
@@ -690,3 +690,33 @@ body:not(.has-world) #descent{height:auto;padding:110px 0 40px}
 body:not(.has-world) .chapters{position:static;height:auto;display:grid;gap:40px;padding:0 16px}
 body:not(.has-world) .chapter{position:static;opacity:1!important;transform:none!important;pointer-events:auto;width:auto;margin:0 auto;max-width:640px}
 @media (prefers-reduced-motion:reduce){.gate-cta,.scroll-cue i{animation:none}}
+
+/* ======================================================================
+   Calmer, clearer: journey switcher, simpler cards, quiet in-game HUD
+   ====================================================================== */
+#journeyBar{position:fixed;top:calc(max(14px,env(safe-area-inset-top,0px)) + 62px);left:50%;z-index:28;display:flex;gap:4px;padding:4px;border-radius:999px;
+  background:rgba(8,4,6,.62);border:1px solid var(--line);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  transform:translate(-50%,-8px);opacity:0;pointer-events:none;transition:opacity .4s var(--ease),transform .4s var(--ease)}
+#journeyBar.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+#journeyBar button{display:flex;align-items:center;gap:7px;border:0;background:none;color:var(--dim);font:500 .78rem/1 var(--f-body);letter-spacing:.04em;padding:9px 13px;border-radius:999px;cursor:pointer;transition:background .3s,color .3s}
+#journeyBar button i{width:6px;height:6px;border-radius:50%;background:var(--c);opacity:.55}
+#journeyBar button:hover{color:var(--moon)}
+#journeyBar button.now{background:rgba(237,228,218,.1);color:var(--moon)}
+#journeyBar button.now i{opacity:1;box-shadow:0 0 8px var(--c)}
+@media (max-width:420px){#journeyBar button{padding:8px 10px;font-size:.72rem}}
+.ch-meta{margin:0;color:var(--muted);font-size:.85rem;letter-spacing:.02em}
+.chapter-card{gap:12px}
+.chapter-card .ch-blurb{-webkit-line-clamp:3;display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden}
+.ch-foot .btn{box-shadow:none}
+#gate .gate-enter{pointer-events:auto;margin-top:14px;padding:11px 30px;border-color:var(--line);color:var(--moon);background:rgba(8,4,6,.45)}
+.gate-cta{animation:none}
+
+/* the in-game HUD: one quiet line instead of four boxes */
+#app .hud{display:flex;justify-content:space-between;gap:12px;margin:2px 0 10px;padding:0 2px}
+#app .hud div{background:none!important;border:0!important;padding:0!important;border-radius:0;display:flex;flex-direction:column-reverse;gap:1px}
+#app .hud b{font-size:1.02rem!important;font-weight:500}
+#app .hud span{font-size:.56rem;letter-spacing:.16em}
+#app .dots{margin-bottom:10px}
+.relic-stage{height:200px}
+.relic-stage.sm{height:150px}
+body.app-open #journeyBar,html.gated #journeyBar{display:none}

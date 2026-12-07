@@ -38,6 +38,6 @@ void main(){
   col *= mix(1., .18, smoothstep(.12, .62, r * 1.5));
   col = mix(col, uFlashCol, uFlash);
   col *= 1. - uDim;
-  col += (h(vUv * uRes + fract(uTime * 7.) * 91.) - .5) * .04;
+  col += (h(vUv * uRes + fract(uTime * 7.) * 91.) - .5) * .022;
   gl_FragColor = vec4(col, 1.);
 }`;

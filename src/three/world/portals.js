@@ -6,7 +6,7 @@ import { NOISE } from './glsl.js';
 export function buildPortals(scene, U, defs){
   const list = [];
   defs.forEach(d => {
-    const g = new THREE.Group(); g.position.copy(d.pos); g.lookAt(d.face); scene.add(g);
+    const g = new THREE.Group(); g.position.copy(d.pos); g.lookAt(d.face); g.scale.setScalar(.82); scene.add(g);
     const col = new THREE.Color(d.color);
     const uHover = { value: 0 }, uWake = { value: 0 };
     const surf = new THREE.Mesh(new THREE.CircleGeometry(6, 96), new THREE.ShaderMaterial({
@@ -29,18 +29,18 @@ export function buildPortals(scene, U, defs){
           col += uCol * uCol * .9 * smoothstep(.62, .95, n) * r;
           col += uCol * pow(1. - r, 6.) * (.9 + uHover * 2.);                       // light at the heart of the vortex
           col += uCol * smoothstep(.88, 1., r) * (.9 + uHover);  // the mirror's lip
-          col *= .55 + .45 * uWake + uHover * .5;
+          col *= .38 + .32 * uWake + uHover * .35;
           float alpha = smoothstep(1., .985, r);
           gl_FragColor = vec4(col, alpha);
         }`
     }));
     surf.scale.y = 1.42; surf.userData.id = d.id; g.add(surf);
-    const brass = new THREE.MeshBasicMaterial({ color: new THREE.Color(.42, .27, .14) });
+    const brass = new THREE.MeshBasicMaterial({ color: new THREE.Color(.16, .1, .06) });
     const rim = new THREE.Mesh(new THREE.TorusGeometry(6.15, .22, 10, 120), brass); rim.scale.y = 1.42; g.add(rim);
-    const outer = new THREE.Mesh(new THREE.TorusGeometry(6.75, .07, 6, 120), new THREE.MeshBasicMaterial({ color: col.clone().multiplyScalar(2.2) })); outer.scale.y = 1.42; g.add(outer);
+    const outer = new THREE.Mesh(new THREE.TorusGeometry(6.6, .035, 6, 120), new THREE.MeshBasicMaterial({ color: col.clone().multiplyScalar(.7) })); outer.scale.y = 1.42; g.add(outer);
     // a crown of small lights around the frame, like candles set into brass
     const studs = new THREE.Group(); g.add(studs);
-    for (let i = 0; i < 28; i++){ const an = i / 28 * Math.PI * 2; const s = new THREE.Mesh(new THREE.SphereGeometry(i % 7 ? .13 : .26, 8, 6), new THREE.MeshBasicMaterial({ color: i % 7 ? col.clone().multiplyScalar(2) : new THREE.Color(3, 2.4, 1.6) }));
+    for (let i = 0; i < 8; i++){ const an = i / 8 * Math.PI * 2; const s = new THREE.Mesh(new THREE.SphereGeometry(i % 2 ? .07 : .1, 8, 6), new THREE.MeshBasicMaterial({ color: i % 2 ? col.clone().multiplyScalar(.8) : col.clone().multiplyScalar(1.2) }));
       s.position.set(Math.cos(an) * 7.25, Math.sin(an) * 7.25 * 1.42, 0); studs.add(s); }
     // obsidian shards circling it
     const shards = [];

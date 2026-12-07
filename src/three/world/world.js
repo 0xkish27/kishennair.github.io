@@ -47,7 +47,7 @@ export function initWorld(){
 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(55, innerWidth / innerHeight, .5, 4200); scene.add(camera);
-  const U = { uTime: { value: 0 }, uFogColor: { value: new THREE.Color(.018, .004, .007) }, uFogDensity: { value: .0036 }, uPx: { value: PR * innerHeight / 900 } };
+  const U = { uTime: { value: 0 }, uFogColor: { value: new THREE.Color(.018, .004, .007) }, uFogDensity: { value: .0046 }, uPx: { value: PR * innerHeight / 900 } };
 
   buildSky(scene, U, phase);
   const flight = new THREE.CatmullRomCurve3(CAM, false, 'centripetal').getSpacedPoints(260).filter(p => p.y < 120);
@@ -65,8 +65,8 @@ export function initWorld(){
   const rt = new THREE.WebGLRenderTarget(innerWidth * PR, innerHeight * PR, { minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, format: THREE.RGBAFormat, type: hdr ? THREE.HalfFloatType : THREE.UnsignedByteType });
   const composer = new EffectComposer(renderer, rt); composer.setPixelRatio(PR); composer.setSize(innerWidth, innerHeight);
   composer.addPass(new RenderPass(scene, camera));
-  const bloom = new UnrealBloomPass(new THREE.Vector2(innerWidth / 2, innerHeight / 2), .95, .72, hdr ? .62 : .5); composer.addPass(bloom);
-  const grade = new ShaderPass({ uniforms: { tDiffuse: { value: null }, uTime: U.uTime, uFlash: { value: 0 }, uDim: { value: 0 }, uAberr: { value: .008 },
+  const bloom = new UnrealBloomPass(new THREE.Vector2(innerWidth / 2, innerHeight / 2), .42, .5, hdr ? .85 : .7); composer.addPass(bloom);
+  const grade = new ShaderPass({ uniforms: { tDiffuse: { value: null }, uTime: U.uTime, uFlash: { value: 0 }, uDim: { value: 0 }, uAberr: { value: .003 },
     uRes: { value: new THREE.Vector2(innerWidth, innerHeight) }, uFlashCol: { value: new THREE.Color(1, .9, .82) } }, vertexShader: GRADE_VS, fragmentShader: GRADE_FS });
   composer.addPass(grade);
 
@@ -135,7 +135,7 @@ export function initWorld(){
 
     // where the flight should be
     if (mode === 'gate' || mode === 'breaking'){
-      hold = holding ? Math.min(1, hold + rawDt / 1.35) : Math.max(0, hold - rawDt * 1.8);
+      hold = holding ? Math.min(1, hold + rawDt / .9) : Math.max(0, hold - rawDt * 1.8);
       if (holding && Math.random() < hold * .5) haptic('tick');
       seal.setHold(hold); gate?.style.setProperty('--hold', hold.toFixed(3));
       if (hold >= 1) breakGate();
@@ -176,7 +176,7 @@ export function initWorld(){
     portals.update(tt, focus, hoverId || (portalDive && portalDive.id));
     city.update(tt);
     seal.update(now);
-    kick *= .95; bloom.strength = .95 + kick * .5 + (portalDive ? .8 : 0);
+    kick *= .95; bloom.strength = .42 + kick * .25 + (portalDive ? .5 : 0);
     flash = portalDive ? flash : flash * Math.pow(.18, dt); grade.uniforms.uFlash.value = Math.min(1, flash);
     composer.render();
   }
