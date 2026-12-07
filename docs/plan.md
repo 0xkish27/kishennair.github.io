@@ -2,7 +2,7 @@
 
 ## The idea
 
-An escape room the size of a city. Couples (and pairs of friends) play a self-guided evening adventure through real KL landmarks on their phones: riddles, locks, mini games, collectible cards and a story ending. Inspired by Heal Code Malaysia's immersive mall games, but outdoors, made for two, and needing no staff on site.
+An escape room the size of a city. Couples first, but also friends, families and solo players, play a self-guided adventure at any hour through real KL landmarks on their phones: riddles, locks, mini games, collectible cards and a story ending. Inspired by Heal Code Malaysia's immersive mall games, but outdoors, made for two, and needing no staff on site.
 
 ## Positioning
 

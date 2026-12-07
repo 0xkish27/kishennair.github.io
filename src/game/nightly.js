@@ -11,16 +11,16 @@ const dayKey = (n = dayNo()) => String(n);
 // mult: points multiplier · hints: hint change · hintCost · resStep: resonance per clean solve
 // forgive: first mistake at each stop is forgiven · gameMult: extra for mini games · swift: bonus for a fast night
 const OMENS = [
-  { id: 'generous', name: 'The Generous Moon', em: 'moon',    line: 'Every point tonight is worth a fifth more.', mult: 1.2 },
+  { id: 'generous', name: 'The Generous Moon', em: 'moon',    line: 'Every point today is worth a fifth more.', mult: 1.2 },
   { id: 'miser',    name: 'The Miser\'s Night', em: 'scales', line: 'Hints cost double, but every solve pays 40% more.', mult: 1.4, hintCost: 60 },
   { id: 'whisper',  name: 'The Whispering Night', em: 'ghost', line: 'The Keepers lend you a fourth hint.', hints: 1 },
-  { id: 'restless', name: 'The Restless Spirits', em: 'rings', line: 'Resonance rises twice as fast tonight.', resStep: 2 },
+  { id: 'restless', name: 'The Restless Spirits', em: 'rings', line: 'Resonance rises twice as fast today.', resStep: 2 },
   { id: 'thin',     name: 'The Thin Veil', em: 'keyhole',     line: 'Your first mistake at every stop is forgiven.', forgive: true },
   { id: 'ember',    name: 'The Ember Night', em: 'flame',     line: 'Mini games pay half again.', gameMult: 1.5 },
   { id: 'swift',    name: 'The Swift Hour', em: 'clock',      line: 'Finish within 90 minutes for 300 bonus points.', swift: 300 }
 ];
 const FULL = { id: 'full', name: 'The Full Moon', em: 'moon', line: 'The veil is at its thinnest. Every point is worth 30% more, and your first mistake at every stop is forgiven.', mult: 1.3, forgive: true };
-const DARK = { id: 'dark', name: 'The Dark Moon', em: 'eye',  line: 'No hints at all tonight, but every solve pays double.', mult: 2, hints: -99 };
+const DARK = { id: 'dark', name: 'The Dark Moon', em: 'eye',  line: 'No hints at all today, but every solve pays double.', mult: 2, hints: -99 };
 
 export function omenTonight(){
   if (illum > .96) return FULL;
@@ -84,20 +84,20 @@ export function renderTonight(){
   host.innerHTML = `
     <article class="omen" data-tilt3d>
       <div class="omen-moon" style="--lit:${illum.toFixed(3)};--wax:${phase < .5 ? 1 : -1}" aria-hidden="true"><i></i></div>
-      <p class="sc" style="margin:0">tonight's omen · ${esc(moonTxt.toLowerCase())}</p>
+      <p class="sc" style="margin:0">today's omen · ${esc(moonTxt.toLowerCase())}</p>
       <h3>${esc(om.name)}</h3>
       <p class="omen-line">${esc(om.line)}</p>
-      <p class="small" style="margin:0">Every journey started tonight plays under this omen. It changes at midnight.</p>
+      <p class="small" style="margin:0">Every journey started today plays under this omen. It changes at midnight.</p>
       <div class="omen-em" aria-hidden="true">${em(om.em, 1.4)}</div>
     </article>
     <article class="nightly ${solved ? 'done' : ''}" data-tilt3d>
-      <p class="sc" style="margin:0">the nightly riddle</p>
+      <p class="sc" style="margin:0">the daily riddle</p>
       <p class="riddle" style="margin:0">${esc(q)}</p>
       ${solved ? `<p class="nightly-ok">Solved. The Keepers have noted it. <b>+${o.lastGain || 40}</b> season points.</p>`
         : `${tries >= 2 ? `<p class="hintbox" style="margin:0">${esc(hint)}</p>` : ''}
       <form class="nightly-form" id="nightlyForm" autocomplete="off"><label class="lbl" for="nightlyAns">Your answer</label><div class="nightly-row"><input class="inp" id="nightlyAns" placeholder="Speak it…"><button class="btn btn-gold" type="submit">Answer</button></div></form>`}
-      <div class="streak"><div class="flames" aria-label="${streak} night streak">${flames}</div><span><b>${streak}</b> ${streak === 1 ? 'night' : 'nights'} in a row${o.best > streak ? ` · best ${o.best}` : ''}</span></div>
-      <p class="small" style="margin:0">A new riddle in <b id="nightlyClock">${untilMidnight()}</b>. Each night in a row is worth 10 more points, up to 100.</p>
+      <div class="streak"><div class="flames" aria-label="${streak} night streak">${flames}</div><span><b>${streak}</b> ${streak === 1 ? 'day' : 'days'} in a row${o.best > streak ? ` · best ${o.best}` : ''}</span></div>
+      <p class="small" style="margin:0">A new riddle in <b id="nightlyClock">${untilMidnight()}</b>. Each day in a row is worth 10 more points, up to 100.</p>
     </article>`;
   const f = $('#nightlyForm');
   if (f) f.addEventListener('submit', e => { e.preventDefault(); answer($('#nightlyAns')); });

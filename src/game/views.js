@@ -12,7 +12,7 @@ import { GAME_TASKS } from './minigames.js';
 export const curStop = () => J[S.j].stops[S.stop];
 export const curTask = () => curStop().tasks[S.task];
 export const nameOf = w => esc(S.names[w]);
-export function days(){ const out=[]; const d=new Date(); for(let i=0;i<6;i++){const x=new Date(d); x.setDate(d.getDate()+i); out.push(i===0?'Tonight':i===1?'Tomorrow':x.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'}));} return out; }
+export function days(){ const out=[]; const d=new Date(); for(let i=0;i<6;i++){const x=new Date(d); x.setDate(d.getDate()+i); out.push(i===0?'Today':i===1?'Tomorrow':x.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'}));} return out; }
 
 export const VIEWS = {
   brief(){ const j=J[S.j]; return `
@@ -23,7 +23,7 @@ export const VIEWS = {
     <div class="statgrid"><div><span class="lbl">Walk</span><b>${j.walk}</b></div><div><span class="lbl">Time</span><b>${j.time}</b></div><div><span class="lbl">Spend on the night</span><b>${j.spend}</b></div><div><span class="lbl">Stops</span><b>${j.stops.length} sealed</b></div></div>
     <div class="panel"><span class="lbl">Your route</span><div style="margin-top:10px">${mapSVG(false)}</div>
       <ul class="stops" style="margin-top:14px">${j.stops.map((s,i)=>`<li class="${i===0?'known':''}">${i===0?esc(s.place):'Sealed until you get there'}</li>`).join('')}</ul></div>
-    ${S.omen?`<div class="panel hi omen-mini"><span class="omen-ic" aria-hidden="true">${em(S.omen.em,2)}</span><div><span class="lbl">Tonight's omen</span><h3 style="margin-top:4px;font-size:1.3rem">${esc(S.omen.name)}</h3><p class="small" style="margin:4px 0 0">${esc(S.omen.line)}</p></div></div>`:''}
+    ${S.omen?`<div class="panel hi omen-mini"><span class="omen-ic" aria-hidden="true">${em(S.omen.em,2)}</span><div><span class="lbl">Today's omen</span><h3 style="margin-top:4px;font-size:1.3rem">${esc(S.omen.name)}</h3><p class="small" style="margin:4px 0 0">${esc(S.omen.line)}</p></div></div>`:''}
     <div class="panel"><span class="lbl">Getting there</span><p style="margin:8px 0 0">Start at <b>${esc(j.start)}</b>. Finish near <b>${esc(j.end)}</b>.</p><p class="small" style="margin:8px 0 0">${esc(j.best)}. GOKL city buses are free for Malaysians.</p></div>
     <div class="panel"><span class="lbl">Bring</span><p style="margin:8px 0 0">Both phones, charged. Comfortable shoes. ${j.purse?`RM ${j.purse} for food tasks, tracked in the game.`:'Nothing else. Everything on this route is free.'}</p></div>
     <div class="actions"><button class="btn btn-gold" type="button" data-a="to-book">Begin the journey · RM ${j.ticket}</button></div>`; },
@@ -32,18 +32,19 @@ export const VIEWS = {
     <p class="sc" style="margin:0">reserve</p><h2>When will the <em>veil open?</em></h2>
     <div class="field"><span class="lbl">Date</span><div class="chips">${ds.map((d,i)=>`<button type="button" class="chip ${S.date===i?'on':''}" data-a="date" data-v="${i}">${d}</button>`).join('')}</div></div>
     <div class="field"><span class="lbl">Start time</span><div class="chips">${['7:00 pm','7:30 pm','8:00 pm','8:30 pm'].map(t=>`<button type="button" class="chip ${S.slot===t?'on':''}" data-a="slot" data-v="${t}">${t}</button>`).join('')}</div></div>
-    <div class="row2"><div class="field"><label class="lbl" for="na">You</label><input class="inp" id="na" value="${esc(S.names.a)}"></div><div class="field"><label class="lbl" for="nb">Your person</label><input class="inp" id="nb" value="${esc(S.names.b)}"></div></div>
-    <div class="panel hi"><span class="lbl">The vows</span><p class="small" style="margin:6px 0 14px">Answer these privately. Some locks tonight will only open with your person's answers. Examples are filled in.</p>
+    <div class="field"><span class="lbl">Who's playing?</span><div class="chips">${[['couple','A couple'],['friends','Friends'],['family','Family'],['solo','Just me']].map(([k,n])=>`<button type="button" class="chip ${S.party===k?'on':''}" data-a="party" data-v="${k}">${n}</button>`).join('')}</div></div>
+    <div class="row2"><div class="field"><label class="lbl" for="na">You</label><input class="inp" id="na" value="${esc(S.names.a)}"></div><div class="field"><label class="lbl" for="nb">${S.party==='couple'?'Your partner':'Someone playing with you'}</label><input class="inp" id="nb" value="${esc(S.names.b)}"></div></div>
+    <div class="panel hi"><span class="lbl">The vows</span><p class="small" style="margin:6px 0 14px">Answer these privately. Some locks today will only open with each other's answers. Examples are filled in.</p>
       <div style="display:grid;gap:12px">
         <div class="field"><label class="lbl" for="v1">You · dream trip, anywhere</label><input class="inp" id="v1" value="${esc(S.vows.dreamTrip)}"></div>
-        <div class="field"><label class="lbl" for="v2">Your person · where was your first date?</label><input class="inp" id="v2" value="${esc(S.vows.firstDate)}"></div>
-        <div class="field"><label class="lbl" for="v3">Your person · go-to late-night food</label><input class="inp" id="v3" value="${esc(S.vows.lateFood)}"></div>
+        <div class="field"><label class="lbl" for="v2">${S.party==='couple'?'Your partner · where was your first date?':'Your teammate · where did you first meet?'}</label><input class="inp" id="v2" value="${esc(S.vows.firstDate)}"></div>
+        <div class="field"><label class="lbl" for="v3">${S.party==='couple'?'Your partner':'Your teammate'} · go-to late-night food</label><input class="inp" id="v3" value="${esc(S.vows.lateFood)}"></div>
         <div class="field"><label class="lbl" for="v4">You · a song that reminds you of us</label><input class="inp" id="v4" value="${esc(S.vows.song)}"></div>
       </div></div>
     <div class="actions"><button class="btn btn-gold" type="button" data-a="to-pay">Continue to payment</button></div>`; },
 
   pay(){ const j=J[S.j]; const m=[['fpx','FPX','Online banking','#E8E1CC'],['duitnow','QR','DuitNow QR','#E86F8A'],['tng','TNG',"Touch 'n Go eWallet",'#4C8FE0'],['card','CARD','Credit or debit card','#C8443F']]; return `
-    <p class="sc" style="margin:0">checkout</p><h2>One ticket, <em>two adventurers.</em></h2>
+    <p class="sc" style="margin:0">checkout</p><h2>One ticket, <em>${S.party==='solo'?'one adventurer':S.party==='couple'?'two adventurers':'your whole group'}.</em></h2>
     <div class="panel"><div style="display:flex;justify-content:space-between;gap:12px;align-items:baseline"><div><h3 style="font-size:1.4rem">${esc(j.name)}</h3><p class="small" style="margin:4px 0 0">${esc(S.names.a)} &amp; ${esc(S.names.b)} · ${days()[S.date]}, ${S.slot}</p></div><span class="price">RM ${j.ticket}</span></div></div>
     <div class="field"><span class="lbl">Pay with</span><div style="display:grid;gap:10px">${m.map(([k,ic,n,c])=>`<button type="button" class="method ${S.pay===k?'on':''}" data-a="paym" data-v="${k}"><span class="ic" style="background:${c}">${ic}</span>${n}<span class="rd"></span></button>`).join('')}</div></div>
     <div class="actions"><button class="btn btn-gold" type="button" data-a="do-pay">Pay RM ${j.ticket}</button><p class="small" style="text-align:center;margin:0">Payments would run through a Malaysian gateway such as Billplz or iPay88.</p></div>`; },
@@ -54,7 +55,7 @@ export const VIEWS = {
     <div class="actions"><button class="btn btn-gold" type="button" data-a="to-register">Sign the pact</button></div>`; },
 
   register(){ const otp=S.sub==='otp'; return `
-    <p class="sc" style="margin:0">the pact</p><h2>One account <em>for two.</em></h2>
+    <p class="sc" style="margin:0">the pact</p><h2>One account <em>for your group.</em></h2>
     <p class="lede">We keep your cards, photos and level so every journey picks up where the last one ended.</p>
     <button class="btn btn-ghost" type="button" data-a="signed" style="border-color:var(--line)">Continue with Google</button>
     <div class="small" style="text-align:center;letter-spacing:.14em;text-transform:uppercase">or with your phone</div>
@@ -82,7 +83,7 @@ export const VIEWS = {
     const chosen=S.boon; return `
     <p class="sc" style="margin:0;text-align:center">before you set out</p>
     <h2 style="text-align:center">Draw <em>one boon.</em></h2>
-    <p class="lede" style="text-align:center;margin:0 auto">Three cards lie face down. Each one bends the night a little in your favour. Choose together. You only get one.</p>
+    <p class="lede" style="text-align:center;margin:0 auto">Three cards lie face down. Each one bends the journey a little in your favour. Choose together. You only get one.</p>
     <div class="boons ${chosen?'chosen':''}">${S.boonOrder.map(B=>`<div class="boon ${chosen===B.id?'pick':''}" data-a="boon" data-v="${B.id}">${cardHTML(S.deck,'a boon for tonight',B,'Boon',132,chosen?'':'flip','')}</div>`).join('')}</div>
     ${chosen?`<p class="small" style="text-align:center;margin:0">You drew <b style="color:var(--candle-hi)">${esc(BOONS.find(b=>b.id===chosen).card)}</b>. ${esc(BOONS.find(b=>b.id===chosen).frag)}</p><div class="actions"><button class="btn btn-gold" type="button" data-a="begin" autofocus>Begin the journey</button></div>`:'<p class="small" style="text-align:center;margin:0">Tap a card to turn it.</p>'}`; },
 

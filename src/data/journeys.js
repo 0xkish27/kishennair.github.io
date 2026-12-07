@@ -1,13 +1,13 @@
 /* the four journeys. Each has stops, and each stop has tasks */
 export const J = {
   lantern: {
-    name:'The Lantern Path', tag:'Old KL after dark', em:'flame', ticket:49, diff:3, hc:'#FFB65C', bf:'sepia(.75) saturate(2.6) brightness(2) contrast(1.15)',
+    name:'The Lantern Path', tag:'Old KL, day or night', em:'flame', ticket:49, diff:3, hc:'#FFB65C', bf:'sepia(.75) saturate(2.6) brightness(2) contrast(1.15)',
     g:'radial-gradient(55% 42% at 50% 40%,#e3a052,#6e2f14 48%,#140804 88%)', glow:'rgba(240,170,90,.5)', accent:'rgba(240,160,80,.22)',
     blurb:'Follow a lamplighter\'s lost light through the oldest streets in the city, from the river where KL began to a lane of painted ghosts.',
     walk:'2.2 km', time:'2 hrs', spend:'RM 0 to 10', best:'From 7:30 pm, when the river mist glows blue',
     start:'Masjid Jamek LRT', end:'Pasar Seni LRT or MRT',
-    prologue:['A lamplighter once walked these streets with a lantern that could see what the city hides.','Tonight his lantern has chosen the two of you. Five places still hold a spark of its light.','Find them before the last lamp goes out.'],
-    ending:'The last lamp catches. Every street you walked tonight glows a little brighter for it, and only the two of you know why. The lamplighter\'s light is yours now. Keep it lit.',
+    prologue:['A lamplighter once walked these streets with a lantern that could see what the city hides.','Today his lantern has chosen you. Five places still hold a spark of its light.','Find them before the last lamp goes out.'],
+    ending:'The last lamp catches. Every street you walked glows a little brighter for it, and only you know why. The lamplighter\'s light is yours now. Keep it lit.',
     word:'LUMEN', wordRiddle:'A unit of light. Arrange your five letters to speak it.',
     stops:[
       {name:'The Meeting of Waters', place:'River of Life, Masjid Jamek', q:'River of Life Masjid Jamek Kuala Lumpur', x:.56,y:.34, em:'mist', letter:'L', card:'The Mist Keeper', frag:'Where two become one, the light first remembered.',
@@ -20,14 +20,14 @@ export const J = {
        find:'Copper domes and a tower that keeps the hour, standing guard over a great green field.',
        tasks:[
         {type:'split', a:'The tower was finished three years before', b:'the century turned. Enter the year.', code:'1897', hint:'The century turned in 1900.'},
-        {type:'dare', dares:['Slow dance for ten seconds under the clock tower. No music allowed.','Whisper one thing you noticed about your person today. Out loud is too easy.','Stand back to back and each describe the tower without looking at it.']}
+        {type:'dare', dares:['Slow dance for ten seconds under the clock tower. No music allowed.','Whisper one thing you noticed about your partner today. Out loud is too easy.','Stand back to back and each describe the tower without looking at it.']}
        ]},
       {name:'The Wide Field', place:'Dataran Merdeka', q:'Dataran Merdeka Kuala Lumpur', x:.3,y:.18, em:'star', letter:'M', card:'The Wide Field', frag:'A field remembers every promise made on it.',
        find:'A field so wide the sky feels closer, with a flagpole so tall you have to lean back to see the top.',
        tasks:[
         {type:'code', prompt:'On this field a flag first rose at midnight, on the 31st of August. Enter the year.', code:'1957', hint:'Late 1950s.'},
         {type:'tilt', layout:'field', prompt:'The last ember of the lamplighter\'s lantern is loose on the field. Carry it across the lawn to the flagpole without letting it touch the hedges.'},
-        {type:'knowme', who:'b', key:'firstDate', prompt:'The lock only opens for someone who was paying attention. Where was your first date? Type what your person answered.'}
+        {type:'knowme', who:'b', key:'firstDate', prompt:'The lock only opens for someone who was paying attention. Where was your first date? Type what your partner answered.'}
        ]},
       {name:'The Keeper of Markets', place:'Central Market (Pasar Seni)', q:'Central Market Kuala Lumpur', x:.5,y:.6, em:'scales', letter:'E', card:'The Market Keeper', frag:'Everything here has a price, except what you came with.',
        find:'Pale blue and white, built for trading, its doors first opened in the century before last.',
@@ -51,9 +51,9 @@ export const J = {
     blurb:'Five fallen stars are hiding in the garden below the twin towers. Catch them all and you may make one wish on a bridge of light.',
     walk:'1.8 km', time:'1.5 to 2 hrs', spend:'RM 0', best:'Arrive by 7:45 pm to catch a free fountain show at 8, 9 or 10 pm',
     start:'KLCC LRT', end:'Saloma Link, near Kampung Baru LRT',
-    prologue:['Every night a few stars slip out of the sky and hide where couples walk.','Five of them fell into the garden beneath the towers tonight.','Find them, and the last one will grant the two of you a wish.'],
+    prologue:['Every night a few stars slip out of the sky and hide where people walk.','Five of them fell into the garden beneath the towers.','Find them, and the last one will grant the two of you a wish.'],
     ending:'Five stars, caught and kept. On the bridge of light you made your wish. We sealed your letters and will send them back to you in a year, so the wish can tell you whether it came true.',
-    word:'STARS', wordRiddle:'What fell from the sky tonight? Arrange your letters to name them.',
+    word:'STARS', wordRiddle:'What fell from the sky? Arrange your letters to name them.',
     stops:[
       {name:'The Silver Spires', place:'KLCC Esplanade', q:'Suria KLCC Esplanade', x:.5,y:.2, em:'towers', letter:'S', card:'The Silver Spires', frag:'Two towers that only touch once, high up, like hands.',
        find:'Two silver giants stand side by side, joined only by one bridge in the sky. Stand where they reflect in the water.',
@@ -65,14 +65,14 @@ export const J = {
        find:'Look for a lake that performs at the top of the hour. Sit on the edge and wait for it.',
        tasks:[
         {type:'riddle', prompt:'I dance without feet and sing without a voice. Every night I perform, and the show costs nothing. What am I?', answers:['fountain','fountains','lakesymphony','water','waterfountain'], hint:'You are sitting right in front of it.'},
-        {type:'dare', dares:['While you wait for the show: two truths and a wish. Your person guesses which one is the wish.','Name three things you would put in a time capsule about this year. Go.','Teach your person a dance move. They must perform it when the water starts.']}
+        {type:'dare', dares:['While you wait for the show: two truths and a wish. The others guess which one is the wish.','Name three things you would put in a time capsule about this year. Go.','Teach your partner a dance move. They must perform it when the water starts.']}
        ]},
       {name:'The Quiet Path', place:'KLCC Park walking trail', q:'KLCC Park jogging track', x:.34,y:.52, em:'path', letter:'A', card:'The Quiet Path', frag:'Some stars only fall where nobody is talking.',
        find:'Follow the soft rubber trail that loops through the trees. The star is hiding where the path bends near the water.',
        tasks:[
         {type:'dare', dares:['Walk 100 steps holding hands without saying a word. Whoever speaks first buys the next drink.']},
         {type:'catchstars', need:12, secs:25, prompt:'Stars are falling through the trees. Catch twelve before they reach the ground. Take turns with the phone.'},
-        {type:'knowme', who:'a', key:'dreamTrip', prompt:'The star asks one question. Where in the world would your person most like to travel? Type what they answered.'}
+        {type:'knowme', who:'a', key:'dreamTrip', prompt:'The star asks one question. Where in the world would your partner most like to travel? Type what they answered.'}
        ]},
       {name:'The Star Gate', place:'KLCC Park, Jalan Kia Peng side', q:'KLCC Park', x:.62,y:.66, em:'keyhole', letter:'R', card:'The Star Gate', frag:'Every gate has a shape. Remember it and it opens.',
        find:'Leave the trees the way the joggers go. The gate is wherever the city noise comes back.',
@@ -82,7 +82,7 @@ export const J = {
       {name:'The Bridge of Light', place:'Saloma Link', q:'Saloma Link Kuala Lumpur', x:.22,y:.84, em:'bridge', letter:'S', card:'The Bridge of Light', frag:'A bridge that changes colour every time you look back.',
        find:'A curved bridge of light, 69 metres long, glowing over the highway between old and new.',
        tasks:[
-        {type:'capsule', prompt:'Halfway across, each of you writes one sentence to your person. We seal it and send it back in a year.'},
+        {type:'capsule', prompt:'Halfway across, each of you writes one sentence to your partner. We seal it and send it back in a year.'},
         {type:'photo', prompt:'The colour-changing selfie. One photo, both of you, any colour you like.'}
        ]}
     ]
@@ -102,7 +102,7 @@ export const J = {
        find:'Where the screens are brightest and four roads meet, under the train that glides overhead.',
        tasks:[
         {type:'riddle', prompt:'Before the spirit eats, it tests you. What has to be broken before you can use it?', answers:['egg','anegg','eggs'], hint:'You might find one on a plate of fried rice.'},
-        {type:'dare', dares:['Decide who holds the purse tonight. Rock, paper, scissors, best of three.']}
+        {type:'dare', dares:['Decide who holds the purse. Rock, paper, scissors, best of three.']}
        ]},
       {name:'The Street of Smoke', place:'Jalan Alor', q:'Jalan Alor Kuala Lumpur', x:.56,y:.42, em:'skewer', letter:'E', card:'The Street of Smoke', frag:'Smoke is just a recipe telling you where it is.',
        find:'One street over, follow the smoke and the plastic stools. The spirit is hungriest here.',
@@ -128,17 +128,17 @@ export const J = {
        tasks:[
         {type:'scale', target:20, prompt:'The spirit will only say its name for exactly RM 20 of food. Choose three dishes from its menu that add up to exactly RM 20.', items:[['Grilled skewers',6],['Fried noodles',9],['Mango sticky rice',8],['Iced lemon tea',3],['Chicken wings',7],['Fresh coconut',5]]},
         {type:'purse'},
-        {type:'dare', dares:['Each name the best thing you ate tonight. If you pick the same one, you both win.']}
+        {type:'dare', dares:['Each name the best thing you ate. If you pick the same one, you both win.']}
        ]}
     ]
   },
   echo: {
     name:'The Echo Trail', tag:'A night of sound and song', em:'note', ticket:49, diff:4, hc:'#7FD6C8', bf:'hue-rotate(-80deg) saturate(1.9) brightness(2) contrast(1.15)',
     g:'radial-gradient(55% 42% at 50% 40%,#7ccfbf,#18504c 48%,#04110f 88%)', glow:'rgba(110,230,210,.5)', accent:'rgba(100,220,200,.2)',
-    blurb:'The city keeps an echo of every song ever sung in it, and tonight the echoes are loose. Catch four of them and the city plays one just for you.',
+    blurb:'The city keeps an echo of every song ever sung in it, and today the echoes are loose. Catch four of them and the city plays one just for you.',
     walk:'1.5 km', time:'1.5 hrs', spend:'RM 0 to 5', best:'From 8 pm, when the buskers come out',
     start:'Bukit Bintang MRT or Monorail', end:'Bukit Bintang MRT',
-    prologue:['Every song ever sung in this city left an echo behind.','Most nights they sleep. Tonight four of them are loose on the streets of Bukit Bintang.','Catch them, and the city will play one song just for the two of you.'],
+    prologue:['Every song ever sung in this city left an echo behind.','Most days they sleep. Right now four of them are loose on the streets of Bukit Bintang.','Catch them, and the city will play one song just for the two of you.'],
     ending:'Four echoes caught. As you turn to leave, someone somewhere starts playing a song you both know. Coincidence, probably. Probably.',
     word:'ECHO', wordRiddle:'What is a sound that comes back to you? Arrange your letters.',
     stops:[
@@ -153,7 +153,7 @@ export const J = {
        tasks:[
         {type:'rhythm', need:6, prompt:'Rings fall toward the centre on the busker\'s beat. Tap the moment each ring touches the circle. Catch six of ten.'},
         {type:'spend', prompt:'Listen to one full song together. Optional: tip the busker. The echo allows RM 5.', cap:5},
-        {type:'photo', prompt:'A photo of the two of you with the busker in the background. Ask first.'}
+        {type:'photo', prompt:'A photo of all of you with the busker in the background. Ask first.'}
        ]},
       {name:'The Hum Duel', place:'Any bench on the walkway', q:'Bukit Bintang walk Kuala Lumpur', x:.38,y:.36, em:'waves', letter:'H', card:'The Hum', frag:'Everyone knows the tune. Nobody knows the words.',
        find:'Find a bench. The third echo only appears when someone hums.',

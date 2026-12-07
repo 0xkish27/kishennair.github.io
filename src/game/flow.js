@@ -107,8 +107,9 @@ col.addEventListener('click', e => {
     case 'to-book': go('book'); break;
     case 'date': S.date=+v; render(); break;
     case 'slot': S.slot=v; render(); break;
+    case 'party': S.party=v; render(); break;
     case 'to-pay':
-      S.names.a=$('#na').value.trim()||'You'; S.names.b=$('#nb').value.trim()||'Your person';
+      S.names.a=$('#na').value.trim()||'You'; S.names.b=($('#nb')&&$('#nb').value.trim())||(S.party==='couple'?'Your partner':'Your teammate');
       S.vows={dreamTrip:$('#v1').value, firstDate:$('#v2').value, lateFood:$('#v3').value, song:$('#v4').value};
       go('pay'); break;
     case 'paym': S.pay=v; render(); break;
@@ -178,7 +179,7 @@ col.addEventListener('click', e => {
     case 'tiles-reset': S.picked=[]; render(); break;
     case 'ending': go('ending'); break;
     case 'scrapbook': go('scrapbook'); break;
-    case 'share': { const txt=`We just finished ${j.name} with Arcanum. ${S.cards.length} cards, ${S.points} points, ${S.final||elapsed()} on the clock. Some doors only open for two.`;
+    case 'share': { const txt=`We just finished ${j.name} with Arcanum. ${S.cards.length} cards, ${S.points} points, ${S.final||elapsed()} on the clock. Some doors only open together.`;
       if(navigator.clipboard) navigator.clipboard.writeText(txt).then(()=>toast('Recap copied'),()=>toast('Copy blocked here. Recap: '+txt.slice(0,40)+'…')); else toast('Copy not available here'); break; }
   }
 });

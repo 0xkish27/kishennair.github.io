@@ -1,6 +1,6 @@
 # Arcanum
 
-Arcanum is a self-guided, couples-first escape adventure across Kuala Lumpur. Two people book a journey, break a wax seal, then walk between free public landmarks solving riddles, locks and mini games on their phones. Every stop earns a collectible card and a letter. The letters spell a final word that opens the last lock.
+Arcanum is a self-guided escape adventure across Kuala Lumpur, playable any hour of any day. It is made for couples first but open to everyone (friends, families, solo). Players book a journey, break a wax seal, then walk between free public landmarks solving riddles, locks and mini games on their phones. Every stop earns a collectible card and a letter. The letters spell a final word that opens the last lock.
 
 Owner: Kish (Malaysia). This repo holds the clickable prototype, first exported from a Claude chat as one HTML file and now split into a Vite project. It is the starting point for the real product.
 
@@ -69,7 +69,8 @@ To add a stop or a challenge, edit the `J` data. A new challenge type needs an e
 
 ## Design direction (agreed after many rounds)
 
-- Dark, scary, mystical escape room in KL after dark. Blood red, bone and near-black. Cormorant Garamond for display, Schibsted Grotesk for body, Newsreader italic for accents.
+- Positioning: any hour, any day (never "after dark" or "night only"), and for everyone with couples prioritised (never "for two" or "only two"). Tagline: "Some doors only open together." Night-time tips per stop are fine.
+- Dark, scary, mystical escape room look. Blood red, bone and near-black. Cormorant Garamond for display, Schibsted Grotesk for body, Newsreader italic for accents.
 - Everything should feel 3D and immersive, and animations should tie back to KL (skyline, landmarks, monorail, beacons).
 - The crimson wax seal and "Break the seal" are loved. Keep them.
 - Rejected, do not bring back: horoscope or zodiac wheels and occult glyphs; childish effects (bouncing, pop, confetti, pixie dust, cursor comet trails, cartoon lanterns); alien or sci-fi styling; studded doors; anything styled as Malay or culturally themed (KL landmarks are fine); monospace "AI-looking" label fonts; numbered markers like 01 / 02 / STEP 01.

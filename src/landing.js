@@ -25,14 +25,14 @@ export function renderArcana(){
 export function renderBoard(){ setTimeout(()=>armReveals(),0);
   const {rows}=standings(); const shown=rows.slice(0,10); const you=rows.find(r=>r.you);
   if(you && !shown.includes(you)) shown.push(you);
-  $('#board').innerHTML=`<div class="bh"><span class="sc">season i · standings</span><span class="small">Closes 31 Jan 2027 · sample couples</span></div>`+
+  $('#board').innerHTML=`<div class="bh"><span class="sc">season i · standings</span><span class="small">Closes 31 Jan 2027 · sample players</span></div>`+
     shown.map(r=>{const k=rows.indexOf(r)+1; return `<div class="brow ${k<=3?'top g'+k:''} ${r.you?'you':''}"><span class="rk">${k}</span><span class="nm">${esc(r.n)}${r.you?' (you)':''}<small>${r.c} cards${k===1?' · the Obsidian Key':k===2?' · the Silver Key':k===3?' · the Bronze Key':''}</small></span><span style="font-family:var(--f-display);font-size:1.15rem">${r.p.toLocaleString('en-US')}</span></div>`}).join('')+
     (you?'':`<div class="brow"><span class="rk">·</span><span class="nm">You two<small>Finish any journey to enter the season</small></span><button class="txt-btn" type="button" data-open="starfall">Play</button></div>`);
 }
 const NFC='<svg class="nfc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M8 7a7 7 0 0 1 0 10M11.5 4.5a11 11 0 0 1 0 15M4.5 9.5a3.5 3.5 0 0 1 0 5"/></svg>';
 export function renderKeys(){
-  const K=[['obsidian','The Obsidian Key','First place','I of III',['A lifetime pass. Every journey, every season, free for both of you.','Opens The Midnight Door: a secret journey released once a season that only Key holders can play, ending at a real sealed box hidden somewhere in KL.','Write the riddle. Your riddle goes into next season\'s journey, signed with your names.','Tap it on any phone to open your couple scrapbook.','Your names carved into the Hall of Keepers on the site, for good.']],
-    ['silver','The Silver Key','Second place','II of III',['A full year of journeys, free for both of you.','Opens The Midnight Door for one season.','Tap it on any phone to open your couple scrapbook.','Your names in the Hall of Keepers.']],
+  const K=[['obsidian','The Obsidian Key','First place','I of III',['A lifetime pass. Every journey, every season, free for you and your partner.','Opens The Midnight Door: a secret journey released once a season that only Key holders can play, ending at a real sealed box hidden somewhere in KL.','Write the riddle. Your riddle goes into next season\'s journey, signed with your names.','Tap it on any phone to open your couple scrapbook.','Your names carved into the Hall of Keepers on the site, for good.']],
+    ['silver','The Silver Key','Second place','II of III',['A full year of journeys, free for you and your partner.','Opens The Midnight Door for one season.','Tap it on any phone to open your couple scrapbook.','Your names in the Hall of Keepers.']],
     ['bronze','The Bronze Key','Third place','III of III',['Six free journeys to use any time.','Play every new journey a week before anyone else.','Tap it on any phone to open your couple scrapbook.','Your names in the Hall of Keepers.']]];
   $('#keys').innerHTML=K.map(([cls,n,place,num,perks])=>`<div class="key"><div class="metal ${cls}" data-tilt><div class="mt"><span>arcanum</span>${NFC}</div><div><div class="mn">${n}</div></div><div class="mb"><span>Season I · ${place}</span><span>${num}</span></div></div><h3>${n}</h3><ul>${perks.map(x=>`<li><span>${x}</span></li>`).join('')}</ul></div>`).join('');
   document.querySelectorAll('[data-tilt]').forEach(el=>{
@@ -56,9 +56,9 @@ function renderChapters(){
   const host=$('#chapters'); if(!host) return;
   host.innerHTML=`
     <div class="chapter ch-open" data-u="${1/6}">
-      <p class="sc">kuala lumpur · after dark</p>
-      <h1><span>Some doors</span><span>only open</span><span><em>for two.</em></span></h1>
-      <p class="lede">The city you know has a second face. Four doors are open tonight, each hidden above a landmark. Scroll to fly to them.</p>
+      <p class="sc">kuala lumpur · any hour, any day</p>
+      <h1><span>Some doors</span><span>only open</span><span><em>together.</em></span></h1>
+      <p class="lede">The city you know has a second face. Four doors are open every day, each hidden above a landmark. Made for couples, open to everyone. Scroll to fly to them.</p>
       <p class="scroll-cue" aria-hidden="true"><i></i>Scroll, or pick a journey below</p>
     </div>`+Object.entries(J).sort((a,b)=>PORTAL_U[a[0]]-PORTAL_U[b[0]]).map(([id,j])=>`
     <div class="chapter ch-door" data-u="${PORTAL_U[id]}" style="--c:${j.hc}">
@@ -70,10 +70,10 @@ function renderChapters(){
       </div>
     </div>`).join('')+`
     <div class="chapter ch-end" data-u="1">
-      <p class="sc">four doors, one night</p>
-      <h2>The veil is <em>already thin tonight.</em></h2>
+      <p class="sc">four doors, open every day</p>
+      <h2>Pick a door. <em>Bring your people.</em></h2>
       <div class="ch-doors">${Object.entries(J).map(([id,j])=>`<button class="chip" type="button" data-open="${id}" style="--c:${j.hc}">${esc(j.name)}</button>`).join('')}</div>
-      <p class="small">Keep scrolling for tonight's omen, the cards and the season.</p>
+      <p class="small">Keep scrolling for today's omen, the cards and the season.</p>
     </div>`;
 }
 
@@ -109,7 +109,7 @@ export function initLanding(){
   initTonight((gain,streak,miss)=>{
     if(miss){ sfx('bad'); haptic('bad'); toast('Not quite. The riddle waits.'); return; }
     sfx('ok'); haptic('win'); fogBurst(); startAmbience('landing'); swell(2); burstAt($('#tonight .nightly'),70,220);
-    toast(`Solved · +${gain} season points · ${streak} ${streak===1?'night':'nights'} in a row`); renderArcana(); renderBoard();
+    toast(`Solved · +${gain} season points · ${streak} ${streak===1?'day':'days'} in a row`); renderArcana(); renderBoard();
   });
   renderDecks(); renderArcana(); renderBoard(); renderKeys();
   document.addEventListener('click', e => {

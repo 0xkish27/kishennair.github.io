@@ -23,7 +23,7 @@
   <div class="wrap">
     <a class="logo" href="#top"><svg aria-hidden="true"><use href="#sigil"/></svg>ARCANUM</a>
     <nav class="nav-links" aria-label="Main">
-      <a href="#descent">Journeys</a><a href="#tonight-sec">Tonight</a><a href="#season">Leaderboard</a>
+      <a href="#descent">Journeys</a><a href="#tonight-sec">Today</a><a href="#season">Leaderboard</a>
       <span id="navSound"></span>
       <button class="btn btn-ghost" type="button" data-open="lantern" style="padding:10px 18px">Play a journey</button>
     </nav>
@@ -31,11 +31,11 @@
 </header>
 
 <div id="gate" aria-live="polite">
-  <div class="gate-top"><p class="sc">kuala lumpur · after dark</p><p class="gate-moon">The moon tonight is <b id="moonpct">·</b>. Tonight's omen: <b id="omenName">·</b></p></div>
+  <div class="gate-top"><p class="sc">kuala lumpur · any hour, any day</p><p class="gate-moon">The moon is <b id="moonpct">·</b>. Today's omen: <b id="omenName">·</b></p></div>
   <div class="gate-bottom">
     <svg class="gate-ring" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28"/><circle class="fill" cx="32" cy="32" r="28" pathLength="1"/></svg>
     <p class="gate-cta">Hold the seal to break it</p>
-    <p class="gate-sub">Some doors only open for two. Sound on.</p>
+    <p class="gate-sub">Some doors only open together. Sound on.</p>
     <button class="btn btn-ghost gate-enter" type="button" id="gateEnter">Enter</button>
   </div>
 </div>
@@ -48,9 +48,9 @@
   <section class="sec band tonight-sec" id="tonight-sec" aria-labelledby="tonight-t">
     <div class="wrap">
       <div class="head">
-        <p class="sc eyebrow">tonight, and only tonight</p>
-        <h2 id="tonight-t">The night changes. <em>So do the rules.</em></h2>
-        <p class="lede">Every evening brings a new omen that bends how the journeys play, and a new riddle anyone can answer from here. Answer it on consecutive nights to build your streak and climb the season standings.</p>
+        <p class="sc eyebrow">today, and only today</p>
+        <h2 id="tonight-t">Every day changes. <em>So do the rules.</em></h2>
+        <p class="lede">Every day brings a new omen that bends how the journeys play, and a new riddle anyone can answer from here. Answer it on consecutive days to build your streak and climb the season standings.</p>
       </div>
       <div class="tonight" id="tonight"></div>
     </div>
@@ -60,7 +60,7 @@
   <section class="sec band" id="how" aria-labelledby="how-t">
     <div class="wrap">
       <div class="head">
-        <p class="sc eyebrow">how the night works</p>
+        <p class="sc eyebrow">how it works</p>
         <h2 id="how-t">You play it. <em>The city hides it.</em></h2>
       </div>
       <div class="how">
@@ -78,7 +78,7 @@
       <div class="head">
         <p class="sc eyebrow">the collection</p>
         <h2 id="arc-t">Collect every card. <em>Some are rarer than others.</em></h2>
-        <p class="lede">Cards carry across every journey you play. Play a stop clean, with no hints and no wrong answers, and its card turns Rare. Play a whole journey clean and you earn its Legendary. A few secret cards only appear for couples who do something unusual.</p>
+        <p class="lede">Cards carry across every journey you play. Play a stop clean, with no hints and no wrong answers, and its card turns Rare. Play a whole journey clean and you earn its Legendary. A few secret cards only appear for players who do something unusual.</p>
       </div>
       <div class="fan" id="fan"></div>
       <div class="tiers" id="tiers"></div>
@@ -90,7 +90,7 @@
     <div class="wrap board-wrap">
       <div style="display:grid;gap:18px">
         <p class="sc eyebrow">season i · the veil</p>
-        <h2 id="season-t">The top three couples <em>win a Key.</em></h2>
+        <h2 id="season-t">The top three teams <em>win a Key.</em></h2>
         <p class="lede">Every journey you finish, every card you collect and every Rare you earn adds to your season score. Each journey counts once per season, so the best run wins, not the most tickets. When the season closes on the night of the full moon, the top three couples receive a physical Key in the post.</p>
         <p class="small" style="margin:0">Scoring: your best points on each journey, plus 25 per card, 75 per Rare and 300 per Legendary.</p>
       </div>
@@ -100,7 +100,7 @@
       <div class="head" style="margin-bottom:30px">
         <p class="sc eyebrow">the keys</p>
         <h3 style="font-size:clamp(1.8rem,3.4vw,2.6rem)">A real metal card. <em>It opens real doors.</em></h3>
-        <p class="lede">Three Keys are made each season and never reprinted. Each one has an NFC chip, so a tap on any phone opens the winning couple's scrapbook. Move your cursor over them.</p>
+        <p class="lede">Three Keys are made each season and never reprinted. Each one has an NFC chip, so a tap on any phone opens the winners' scrapbook. Move your cursor over them.</p>
       </div>
       <div class="keys" id="keys"></div>
     </div>
@@ -115,15 +115,15 @@
           <li><span><b>Every stop is a free public place.</b> Parks, bridges, laneways and heritage streets. Nothing to book, nobody to partner with.</span></li>
           <li><span><b>Getting there is cheap.</b> Each journey starts and ends at an LRT or MRT station, and the GOKL city bus is free for Malaysians.</span></li>
           <li><span><b>Spending is optional and capped.</b> Food tasks set a limit, and the in-game purse tracks every ringgit.</span></li>
-          <li><span><b>The reward is the game itself.</b> Cards, the final word, a story ending and a scrapbook of your night.</span></li>
+          <li><span><b>The reward is the game itself.</b> Cards, the final word, a story ending and a scrapbook of your journey.</span></li>
         </ul>
       </div>
-      <div class="purse" aria-label="Example evening cost">
-        <div class="sc" style="margin-bottom:8px">an evening on the feast of riddles</div>
-        <div class="row"><span>Ticket for two</span><span>RM 49</span></div>
+      <div class="purse" aria-label="Example cost">
+        <div class="sc" style="margin-bottom:8px">the feast of riddles, for a couple</div>
+        <div class="row"><span>Ticket for a pair</span><span>RM 49</span></div>
         <div class="row"><span>LRT there and back, two people</span><span>about RM 8</span></div>
         <div class="row"><span>Food tasks, capped by the game</span><span>up to RM 40</span></div>
-        <div class="row"><span>Whole night out</span><span>under RM 100</span></div>
+        <div class="row"><span>Whole outing</span><span>under RM 100</span></div>
       </div>
     </div>
   </section>
@@ -131,7 +131,7 @@
   <section class="sec band">
     <div class="wrap closing">
       <p class="sc eyebrow">your first riddle</p>
-      <h2>The veil is <em>already thin tonight.</em></h2>
+      <h2>Some doors <em>only open together.</em></h2>
       <p class="lede">Pick a door and play the whole journey right here. It is a working prototype, so every button leads somewhere.</p>
       <button class="btn btn-gold" type="button" data-open="lantern">Begin with The Lantern Path</button>
     </div>

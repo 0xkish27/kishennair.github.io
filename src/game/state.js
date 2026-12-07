@@ -8,7 +8,7 @@ export function fresh(id){
     vows:{dreamTrip:'Iceland', firstDate:'Pavilion', lateFood:'Maggi goreng', song:'Yellow'},
     date:0, slot:'7:30 pm', pay:'tng', hints:Math.max(0,3+(omen.hints||0)), hintShown:false, wrong:0, points:0, spent:0,
     started:null, photos:[], cards:[], letters:[], capsule:null, rating:0, checks:[], hum:{a:0,b:0,turn:0}, picked:[], dare:0, sub:null, rares:[], clean:true, kmMiss:false, legend:false, saved:false, lo:null, beam:null, mem:null, menuSel:[], cons:null,
-    savedRun:null, final:null, scr:null, seq:null, inp:[], playing:false,
+    party:'couple', savedRun:null, final:null, scr:null, seq:null, inp:[], playing:false,
     omen, res:0, peakRes:0, taskDirty:false, boon:null, boonOrder:null, forgiveUsed:false, stopForgiven:false });
 }
 

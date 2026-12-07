@@ -8,7 +8,7 @@ export const LEG={
   lantern:{card:'The Lamplighter',em:'flame',frag:'He walked every street so two people could find each other.'},
   starfall:{card:'The Wishing Star',em:'star',frag:'It only falls for those who never stopped looking up.'},
   feast:{card:'The Hungry Spirit',em:'bowl',frag:'It told you its name. Few have ever heard it.'},
-  echo:{card:'The City\'s Song',em:'note',frag:'Somewhere tonight, it is still playing for you.'}
+  echo:{card:'The City\'s Song',em:'note',frag:'Somewhere, it is still playing for you.'}
 };
 export const SECRETS=[
   {id:'lovers',card:'The Lovers\' Key',em:'heart',frag:'Finish all four journeys.'},
@@ -21,7 +21,7 @@ export const SAMPLE=[['Mei & Arjun',6840,31],['Hana & Iqbal',6215,29],['Clara & 
 
 /* boons: one is drawn face down after the prologue and bends the night in the couple's favour */
 export const BOONS = [
-  { id: 'flame', card: 'The Spare Flame', em: 'flame', frag: 'One more hint for tonight.' },
-  { id: 'key',   card: 'The Forgiving Key', em: 'keyhole', frag: 'Your first mistake tonight is forgiven.' },
-  { id: 'echo',  card: 'The Rising Echo', em: 'rings', frag: 'You begin the night already resonating, at ×1.5.' }
+  { id: 'flame', card: 'The Spare Flame', em: 'flame', frag: 'One more hint for this journey.' },
+  { id: 'key',   card: 'The Forgiving Key', em: 'keyhole', frag: 'Your first mistake is forgiven.' },
+  { id: 'echo',  card: 'The Rising Echo', em: 'rings', frag: 'You begin already resonating, at ×1.5.' }
 ];
