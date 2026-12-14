@@ -51,7 +51,7 @@ export const J = {
     blurb:'Five fallen stars are hiding in the garden below the twin towers. Catch them all and you may make one wish on a bridge of light.',
     walk:'1.8 km', time:'1.5 to 2 hrs', spend:'RM 0', best:'Arrive by 7:45 pm to catch a free fountain show at 8, 9 or 10 pm',
     start:'KLCC LRT', end:'Saloma Link, near Kampung Baru LRT',
-    prologue:['Every night a few stars slip out of the sky and hide where people walk.','Five of them fell into the garden beneath the towers.','Find them, and the last one will grant the two of you a wish.'],
+    prologue:['Every night a few stars slip out of the sky and hide where people walk.','Five of them fell into the garden beneath the towers.','Find them, and the last one will grant you a wish.'],
     ending:'Five stars, caught and kept. On the bridge of light you made your wish. We sealed your letters and will send them back to you in a year, so the wish can tell you whether it came true.',
     word:'STARS', wordRiddle:'What fell from the sky? Arrange your letters to name them.',
     stops:[
@@ -83,7 +83,7 @@ export const J = {
        find:'A curved bridge of light, 69 metres long, glowing over the highway between old and new.',
        tasks:[
         {type:'capsule', prompt:'Halfway across, each of you writes one sentence to your partner. We seal it and send it back in a year.'},
-        {type:'photo', prompt:'The colour-changing selfie. One photo, both of you, any colour you like.'}
+        {type:'photo', prompt:'The colour-changing selfie. One photo, everyone in it, any colour you like.'}
        ]}
     ]
   },
@@ -138,7 +138,7 @@ export const J = {
     blurb:'The city keeps an echo of every song ever sung in it, and today the echoes are loose. Catch four of them and the city plays one just for you.',
     walk:'1.5 km', time:'1.5 hrs', spend:'RM 0 to 5', best:'From 8 pm, when the buskers come out',
     start:'Bukit Bintang MRT or Monorail', end:'Bukit Bintang MRT',
-    prologue:['Every song ever sung in this city left an echo behind.','Most days they sleep. Right now four of them are loose on the streets of Bukit Bintang.','Catch them, and the city will play one song just for the two of you.'],
+    prologue:['Every song ever sung in this city left an echo behind.','Most days they sleep. Right now four of them are loose on the streets of Bukit Bintang.','Catch them, and the city will play one song just for you.'],
     ending:'Four echoes caught. As you turn to leave, someone somewhere starts playing a song you both know. Coincidence, probably. Probably.',
     word:'ECHO', wordRiddle:'What is a sound that comes back to you? Arrange your letters.',
     stops:[

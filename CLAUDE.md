@@ -7,7 +7,8 @@ Owner: Kish (Malaysia). This repo holds the clickable prototype, first exported 
 ## What is in this folder
 
 - `index.html`: the page markup. It loads `src/main.js` as a module.
-- `src/`: the app, split into ES modules (see below). three.js r128 is installed from npm and pinned, because r128 APIs such as `outputEncoding` and `sRGBEncoding` were removed in later versions.
+- `src/`: the app, split into ES modules (see below). No 3D engine any more: the site is built on real footage.
+- `public/media/`: the footage, one seamless loop per scene (`gate`, `hero`, `lantern`, `echo`, `starfall`, `feast`, `city`), each as MP4 (H.264) and WebM (VP9) plus a JPG poster. Free Mixkit clips (commercial use, no credit needed), graded and encoded with ffmpeg; the last second of each loop dissolves into its start.
 - `docs/plan.md`: the business plan: positioning, journeys, pricing, partner-free model, rewards.
 - `README.md`: how to run, build and deploy.
 - `.github/workflows/deploy.yml`: builds with Vite and publishes `dist/` to GitHub Pages on every push to `main`.
@@ -24,17 +25,10 @@ Commands: `npm run dev`, `npm run build`, `npm run preview`.
 | `data/emblems.js` | Line-art SVG icons used on cards and mirrors (`EM`, `em()`) |
 | `data/journeys.js` | `J`: the four journeys as data. Each has stops, and each stop has `tasks` |
 | `data/cards.js` | `DECKS`, `LEG` (legendaries), `SECRETS`, `SAMPLE` leaderboard couples |
-| `landing.js` | Renders the flight's chapters (opening line, one card per journey, closing view), the fixed journey switcher (`#journeyBar`, arrow keys step between stops), collection, leaderboard and Keys. Every `data-open` goes through the portal dive |
-| `three/landmarks.js` | `buildLandmark()` makes the glass-and-brass 3D landmark for each journey |
-| `three/fog.js` | Tonight's moon phase (`phase`, `illum`) and `fogBurst()`, a pulse the 3D world flares on |
-| `three/world/world.js` | **The landing page is a 3D world.** Gate (hold the 3D seal) → camera dives through clouds → scroll flies along `CAM`/`LOOK` keyframes to four portals (`PORTALS`), pausing at each chapter (`SK`/`UK` map scroll to flight). Touching a portal or any Begin button dives through it (`dive()`), then opens the journey. Pauses rendering while the game overlay is open |
-| `three/world/city.js` | `KL` landmark coordinates; instanced buildings with window shader (kept below the flight path by `ceiling()`), wet reflective streets, traffic, River of Life, monorail, Bukit Bintang screens, Saloma Link, beacons and motes |
-| `three/world/skyline.js` | Petronas Twin Towers, KL Tower, Merdeka 118, Sultan Abdul Samad and Dataran Merdeka, lit by one pattern shader (`litMat`) |
-| `three/world/sky.js` | Star dome with tonight's real moon phase, and two cloud layers lit red from below |
-| `three/world/portals.js` | The four portal mirrors: seamless vortex shader, brass rim, light studs, orbiting shards |
-| `three/world/seal.js` | The 3D wax seal at the gate: cracks open under a hold, then bursts |
-| `three/world/glsl.js` | Shared noise, height fog, and the film grade (ACES, crimson shadows, vignette, aberration, grain, flash) |
-| `three/relic.js` | A second three.js renderer with bloom for the landmark shown inside the game screens |
+| `film.js` | **The site is a film.** A fixed full-screen layer of real KL footage behind everything; each page section names its clip with `data-film` (and `data-dim`), and the layer crossfades as you scroll. While a journey is open, that journey's clip plays dimmed behind the game (`filmForJourney`). Also runs the gate: hold the wax seal (over the candle clip) until it splits |
+| `landing.js` | Renders the scenes (hero, one full-screen scene per journey), the fixed journey switcher (`#journeyBar`, arrow keys step between journeys), collection, leaderboard and Keys |
+| `three/fog.js` | Today's moon phase (`phase`, `illum`) and `fogBurst()`, a pulse the film breathes on |
+| `three/relic.js` | The window at the top of every game screen: the journey's real footage, softly framed, brightening with resonance and pulsing on solves and mistakes (same API as the old 3D relic) |
 | `ui/fx.js` | `sfx`, `toast`, glow bursts, scroll reveals, card tilt, mist-in text, and the `--tx`/`--ty` CSS variables that lean `[data-tilt3d]` elements and the hero |
 | `ui/motion.js` | One tilt signal (`onTilt`): the phone's gyroscope when available (asked for on the first tap, as iOS requires), the pointer otherwise. Also `haptic()` |
 | `ui/ambience.js` | Generative WebAudio soundscape per journey (drone, city wind, distant bells), `swell()` on solves, `dread()` on mistakes, `chime()` when the relic is tapped. Off/on stored in `arc-sound` |
@@ -71,17 +65,17 @@ To add a stop or a challenge, edit the `J` data. A new challenge type needs an e
 
 - Positioning: any hour, any day (never "after dark" or "night only"), and for everyone with couples prioritised (never "for two" or "only two"). Tagline: "Some doors only open together." Night-time tips per stop are fine.
 - Dark, scary, mystical escape room look. Blood red, bone and near-black. Cormorant Garamond for display, Schibsted Grotesk for body, Newsreader italic for accents.
-- Everything should feel 3D and immersive, and animations should tie back to KL (skyline, landmarks, monorail, beacons).
+- Immersion comes from real KL footage, cinematic grading and restraint, not from drawn 3D. Kish found the procedural 3D city childish; do not bring it back.
 - The crimson wax seal and "Break the seal" are loved. Keep them.
 - Rejected, do not bring back: horoscope or zodiac wheels and occult glyphs; childish effects (bouncing, pop, confetti, pixie dust, cursor comet trails, cartoon lanterns); alien or sci-fi styling; studded doors; anything styled as Malay or culturally themed (KL landmarks are fine); monospace "AI-looking" label fonts; numbered markers like 01 / 02 / STEP 01.
-- Restraint: Kish found the busy, bright version messy. Keep bloom low (world .42, relic .55), lit windows sparse, no rainbow or billboard effects, small dark portals, and short copy. Prefer one clear action per screen.
+- Restraint: no busy or bright effects, short copy, one clear action per screen.
 - Kish prefers short, direct replies and wants Claude to just proceed rather than ask clarifying questions.
 
 ## Prototype limits
 
 - Payment, sign-in, GPS check-in and the partner's second phone are all simulated. Every screen has "Skip this step" for testing.
 - The collection and season score are stored in the viewer's browser (`localStorage`). The leaderboard couples are sample data.
-- The world renders the whole city with bloom. On phones it uses fewer buildings and cars and a lower pixel ratio (`low` in `world.js` and `city.js`); tune those first if a device struggles. Without WebGL the chapters fall back to a plain stacked page.
+- Only the current clip plays; others pause once faded out. Clips are 720p, about 0.1 to 1.9 MB each.
 - The gate shows once per browser session (`arc-entered` in sessionStorage).
 
 ## Suggested next steps
@@ -95,4 +89,4 @@ To add a stop or a challenge, edit the `J` data. A new challenge type needs an e
 
 ## Testing
 
-Headless Chromium with `--use-gl=swiftshader --enable-webgl --ignore-gpu-blocklist` renders the WebGL layers. Swiftshader runs at a few frames per second, so wait several seconds after scrolling before a screenshot, and set `sessionStorage['arc-entered']='1'` (via an init script) to skip the gate in gameplay tests.
+Headless Chromium with `--autoplay-policy=no-user-gesture-required` plays the footage. Wait about 2.5 s after scrolling for a crossfade to finish before a screenshot, and set `sessionStorage['arc-entered']='1'` (via an init script) to skip the gate in gameplay tests.

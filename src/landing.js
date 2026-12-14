@@ -50,60 +50,58 @@ export function renderDecks(){
     </div>`).join('');
 }
 
-/* the flight's chapters: an opening line, one card per journey (each beside its portal), and a closing view */
-const PORTAL_U={lantern:2/6,echo:3/6,starfall:4/6,feast:5/6};   // the order the flight passes them
-function renderChapters(){
-  const host=$('#chapters'); if(!host) return;
+/* the film's scenes: an opening line over KL turning from day to night, then one full-screen scene per journey */
+const ORDER=['lantern','echo','starfall','feast'];
+function renderScenes(){
+  const host=$('#scenes'); if(!host) return;
   host.innerHTML=`
-    <div class="chapter ch-open" data-u="${1/6}">
-      <p class="sc">kuala lumpur · any hour, any day</p>
-      <h1><span>Some doors</span><span>only open</span><span><em>together.</em></span></h1>
-      <p class="lede">The city you know has a second face. Four doors are open every day, each hidden above a landmark. Made for couples, open to everyone. Scroll to fly to them.</p>
-      <p class="scroll-cue" aria-hidden="true"><i></i>Scroll, or pick a journey below</p>
-    </div>`+Object.entries(J).sort((a,b)=>PORTAL_U[a[0]]-PORTAL_U[b[0]]).map(([id,j])=>`
-    <div class="chapter ch-door" data-u="${PORTAL_U[id]}" style="--c:${j.hc}">
-      <div class="chapter-card">
-        <div class="ch-head"><span class="ch-em" aria-hidden="true">${em(j.em,1.8)}</span><div><p class="sc" style="margin:0">${esc(j.tag.toLowerCase())}</p><h2>${esc(j.name)}</h2></div></div>
-        <p class="ch-blurb">${esc(j.blurb)}</p>
-        <p class="ch-meta">${j.walk} walk · ${j.time} · spend ${j.spend.replace(/^RM /,"RM ")}</p>
-        <div class="ch-foot"><button class="btn btn-gold" type="button" data-open="${id}">Begin · RM ${j.ticket}</button></div>
+    <section class="scene scene-hero" data-film="hero" data-dim=".3" id="journeys-top">
+      <div class="scene-in">
+        <p class="sc">kuala lumpur · any hour, any day</p>
+        <h1>Some doors <em>only open together.</em></h1>
+        <p class="lede">An escape adventure across the city's real landmarks. Riddles, locks and hidden doors, played on your phone. Made for couples, open to everyone.</p>
+        <a class="scene-next" href="#journeys"><i></i>Four journeys</a>
       </div>
-    </div>`).join('')+`
-    <div class="chapter ch-end" data-u="1">
-      <p class="sc">four doors, open every day</p>
-      <h2>Pick a door. <em>Bring your people.</em></h2>
-      <div class="ch-doors">${Object.entries(J).map(([id,j])=>`<button class="chip" type="button" data-open="${id}" style="--c:${j.hc}">${esc(j.name)}</button>`).join('')}</div>
-      <p class="small">Keep scrolling for today's omen, the cards and the season.</p>
+    </section>
+    <div id="journeys">`+ORDER.map((id,i)=>{ const j=J[id]; return `
+    <section class="scene scene-journey" data-film="${id}" data-dim="${id==='feast'?.28:.16}" id="j-${id}" style="--c:${j.hc}">
+      <div class="scene-in">
+        <p class="sc">${esc(j.tag)}</p>
+        <h2>${esc(j.name)}</h2>
+        <p class="scene-blurb">${esc(j.blurb)}</p>
+        <p class="scene-meta">${j.walk} walk · ${j.time} · spend ${esc(j.spend.charAt(0).toLowerCase()+j.spend.slice(1))}</p>
+        <div class="scene-act"><button class="btn btn-gold" type="button" data-open="${id}">Begin · RM ${j.ticket}</button><span class="small">${i+1<ORDER.length?'Scroll for the next journey':'Keep scrolling for today\'s riddle and the season'}</span></div>
+      </div>
+    </section>`; }).join('')+`
     </div>`;
 }
 
-let diveHook=null;
-export function setDiveHook(fn){ diveHook=fn; }
-const enter=id=>{ if(diveHook) diveHook(id,()=>openApp(id)); else openApp(id); };
-
-/* a small fixed switcher that flies straight to any journey, and arrow keys that step between them */
-const STOPS=[['open','Enter',.10],['lantern','Lantern',.27],['echo','Echo',.45],['starfall','Starfall',.63],['feast','Feast',.81]];
-function scrollToStop(s){ const d=$('#descent'); if(!d) return; scrollTo({top:d.offsetTop+s*(d.offsetHeight-innerHeight),behavior:reduce?'auto':'smooth'}); }
+/* a small fixed switcher that jumps to any journey, and arrow keys that step between them */
 function initSwitcher(){
-  const d=$('#descent'); if(!d) return;
   const bar=document.createElement('nav'); bar.id='journeyBar'; bar.setAttribute('aria-label','Journeys');
-  bar.innerHTML=STOPS.slice(1).map(([id,n,s])=>`<button type="button" data-stop="${s}" style="--c:${J[id].hc}"><i></i>${n}</button>`).join('');
+  bar.innerHTML=ORDER.map(id=>`<button type="button" data-go="${id}" style="--c:${J[id].hc}"><i></i>${J[id].name.replace(/^The /,'').split(' ')[0]}</button>`).join('');
   document.body.appendChild(bar);
-  bar.addEventListener('click',e=>{ const b=e.target.closest('[data-stop]'); if(b) scrollToStop(+b.dataset.stop); });
-  const sync=()=>{ const r=d.getBoundingClientRect(), range=Math.max(1,d.offsetHeight-innerHeight), p=Math.min(1,Math.max(0,-r.top/range));
-    const inside=r.top<innerHeight*.5&&r.bottom>innerHeight*.6&&!document.documentElement.classList.contains('gated');
-    bar.classList.toggle('on',inside);
-    let best=null; STOPS.slice(1).forEach(([,,s])=>{ if(Math.abs(p-s)<.07) best=s; });
-    bar.querySelectorAll('button').forEach(b=>b.classList.toggle('now',+b.dataset.stop===best)); };
-  addEventListener('scroll',sync,{passive:true}); setInterval(sync,500); sync();
+  const go=id=>{ const el=$('#j-'+id); if(el) el.scrollIntoView({behavior:reduce?'auto':'smooth'}); };
+  bar.addEventListener('click',e=>{ const b=e.target.closest('[data-go]'); if(b) go(b.dataset.go); });
+  const sync=()=>{ const top=$('#journeys-top'), j=$('#journeys'); if(!j) return;
+    const r=j.getBoundingClientRect(), inside=r.top<innerHeight*.6&&r.bottom>innerHeight*.4;
+    bar.classList.toggle('on',inside&&!document.documentElement.classList.contains('gated'));
+    const mid=innerHeight/2; let now=null; ORDER.forEach(id=>{ const s=$('#j-'+id).getBoundingClientRect(); if(s.top<=mid&&s.bottom>mid) now=id; });
+    bar.querySelectorAll('button').forEach(b=>b.classList.toggle('now',b.dataset.go===now)); };
+  addEventListener('scroll',sync,{passive:true}); setInterval(sync,600); sync();
   addEventListener('keydown',e=>{ if(document.body.classList.contains('app-open')||!bar.classList.contains('on')||e.target.closest('input,textarea')) return;
-    const r=d.getBoundingClientRect(), p=Math.min(1,Math.max(0,-r.top/Math.max(1,d.offsetHeight-innerHeight)));
-    if(e.key==='ArrowDown'||e.key==='PageDown'){ const n=STOPS.find(x=>x[2]>p+.02); if(n){ e.preventDefault(); scrollToStop(n[2]); } }
-    if(e.key==='ArrowUp'||e.key==='PageUp'){ const n=[...STOPS].reverse().find(x=>x[2]<p-.02); if(n){ e.preventDefault(); scrollToStop(n[2]); } } });
+    const now=bar.querySelector('.now'); const i=now?ORDER.indexOf(now.dataset.go):-1;
+    if((e.key==='ArrowDown'||e.key==='PageDown')&&i<ORDER.length-1){ e.preventDefault(); go(ORDER[i+1]); }
+    if((e.key==='ArrowUp'||e.key==='PageUp')&&i>0){ e.preventDefault(); go(ORDER[i-1]); } });
 }
 
+export function setDiveHook(){}   // the 3D portal dive is gone; kept so older imports still resolve
+const enter=id=>openApp(id);
+
 export function initLanding(){
-  renderChapters(); initSwitcher();
+  renderScenes(); initSwitcher();
+  const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('in'); }),{threshold:.35});
+  document.querySelectorAll('.scene').forEach(s=>io.observe(s));
   $('#navSound').outerHTML = soundBtn();
   const on=$('#omenName'); if(on) on.textContent=omenTonight().name;
   initTonight((gain,streak,miss)=>{

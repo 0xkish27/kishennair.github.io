@@ -720,3 +720,75 @@ body:not(.has-world) .chapter{position:static;opacity:1!important;transform:none
 .relic-stage{height:200px}
 .relic-stage.sm{height:150px}
 body.app-open #journeyBar,html.gated #journeyBar{display:none}
+
+/* ======================================================================
+   The film: real footage of KL behind everything, crossfading per scene
+   ====================================================================== */
+#film{position:fixed;inset:0;z-index:0;background:#050306;overflow:hidden;--dim:0}
+.film-clips,.film-clip{position:absolute;inset:0;width:100%;height:100%}
+.film-clip{object-fit:cover;opacity:0;transition:opacity 1.4s cubic-bezier(.4,0,.2,1)}
+.film-clip.on{opacity:1}
+.film-clip.drift{animation:drift 24s cubic-bezier(.2,.6,.3,1) both}
+@keyframes drift{from{transform:scale(1.1)}to{transform:scale(1.01)}}
+.film-shade{position:absolute;inset:0;pointer-events:none;transition:background-color 1.2s ease;
+  background-color:rgba(5,3,6,var(--dim));
+  background-image:radial-gradient(120% 90% at 50% 45%,rgba(5,3,6,0) 40%,rgba(5,3,6,.72) 100%),linear-gradient(180deg,rgba(5,3,6,.55) 0%,rgba(5,3,6,0) 22%,rgba(5,3,6,0) 50%,rgba(5,3,6,.85) 100%)}
+.film-grain{position:absolute;inset:-50%;pointer-events:none;opacity:.07;mix-blend-mode:overlay;animation:grainShift 1s steps(6) infinite;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+@keyframes grainShift{0%{transform:translate(0,0)}20%{transform:translate(-4%,2%)}40%{transform:translate(3%,-3%)}60%{transform:translate(-2%,-1%)}80%{transform:translate(4%,3%)}100%{transform:translate(0,0)}}
+#film.flash::after{content:"";position:absolute;inset:0;background:#f4e8dc;animation:flashOut .9s ease-out forwards}
+@keyframes flashOut{from{opacity:.85}to{opacity:0}}
+#film.pulse .film-clip.on{animation:breathe3 1.1s ease-out}
+@keyframes breathe3{30%{filter:brightness(1.25)}}
+main,footer,.nav{position:relative;z-index:2}
+.nav{position:fixed}
+
+/* the gate: the seal over a candle flame */
+#gate{position:fixed;inset:0;z-index:25;display:grid;grid-template-rows:auto 1fr auto;justify-items:center;align-items:center;text-align:center;
+  padding:max(92px,13vh) 20px max(30px,env(safe-area-inset-bottom,0px));transition:opacity 1.2s ease,filter 1.2s ease;--hold:0}
+#gate.gone{opacity:0;filter:blur(10px);pointer-events:none}
+#gate .gate-seal{width:min(58vw,290px);height:min(58vw,290px);margin:0;filter:drop-shadow(0 30px 50px rgba(0,0,0,.7))}
+#gate .gate-seal .half{transition:transform 1.1s cubic-bezier(.2,.7,.2,1),opacity 1.1s}
+#gate.opening .gate-cta,#gate.opening .gate-sub,#gate.opening .gate-enter,#gate.opening .gate-top{opacity:0;transition:opacity .5s}
+.gate-cta{animation:none!important}
+
+/* scenes */
+.scene{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:flex-end;padding:0 max(20px,6vw) max(9vh,56px)}
+.scene-in{max-width:640px;display:grid;gap:14px;text-shadow:0 2px 30px rgba(0,0,0,.6)}
+.scene-in .sc{margin:0;color:var(--c,var(--candle))}
+.scene-hero{align-items:center}
+.scene-hero h1{font-family:var(--f-display);font-weight:300;font-size:clamp(3rem,8vw,6.6rem);line-height:.95;letter-spacing:-.02em;margin:0}
+.scene-hero h1 em{display:block}
+.scene-hero .lede{color:var(--moon);opacity:.88;max-width:46ch}
+.scene-journey h2{font-size:clamp(2.6rem,6.4vw,4.8rem);font-weight:300;line-height:1}
+.scene-blurb{margin:0;color:var(--moon);opacity:.86;font-size:1.05rem;max-width:52ch}
+.scene-meta{margin:0;color:var(--dim);font-size:.86rem;letter-spacing:.03em}
+.scene-act{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:6px}
+.scene-act .btn{box-shadow:none}
+.scene-act .small{color:var(--muted)}
+.scene-next{display:inline-flex;align-items:center;gap:12px;margin-top:10px;font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;color:var(--dim);text-decoration:none}
+.scene-next i{width:1px;height:38px;background:linear-gradient(var(--candle-hi),transparent);animation:cue 2.2s ease-in-out infinite;transform-origin:top}
+.scene .scene-in>*{opacity:0;transform:translateY(18px);transition:opacity 1s ease,transform 1s cubic-bezier(.2,.7,.2,1)}
+.scene.in .scene-in>*{opacity:1;transform:none}
+.scene.in .scene-in>*:nth-child(2){transition-delay:.12s}.scene.in .scene-in>*:nth-child(3){transition-delay:.24s}.scene.in .scene-in>*:nth-child(4){transition-delay:.36s}.scene.in .scene-in>*:nth-child(5){transition-delay:.48s}
+.codex{background:linear-gradient(180deg,rgba(5,3,6,0),rgba(5,3,6,.55) 12vh)}
+@media (max-width:640px){
+  .scene{padding:0 20px max(6vh,40px)}
+  .scene-blurb{font-size:.96rem}
+}
+
+/* the game's window onto the real place */
+.relic-stage{overflow:hidden}
+.relic-video{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.08);transition:transform 1.2s ease-out,filter .8s ease;
+  filter:brightness(calc(.6 + var(--res,0) * .07)) saturate(calc(.78 + var(--res,0) * .08)) contrast(1.05);cursor:pointer}
+.relic-stage.pulse-ok .relic-video{animation:relicOk 1s ease-out}
+.relic-stage.pulse-bad .relic-video{animation:relicBad .45s ease-in-out}
+@keyframes relicOk{25%{filter:brightness(1.15) saturate(1.1)}}
+@keyframes relicBad{25%{transform:scale(1.08) translateX(-6px);filter:brightness(.5) saturate(.4)}75%{transform:scale(1.08) translateX(6px)}}
+@media (prefers-reduced-motion:reduce){.film-clip.drift,.film-grain,.scene-next i{animation:none}.scene .scene-in>*{opacity:1;transform:none}}
+#gate .gate-seal{pointer-events:auto;cursor:pointer}
+html.gated main,html.gated #journeyBar{opacity:0;pointer-events:none}
+main{transition:opacity 1.2s ease}
+#gate{grid-template-columns:minmax(0,1fr)}
+.film-shade{background-image:radial-gradient(120% 90% at 50% 45%,rgba(5,3,6,0) 40%,rgba(5,3,6,.72) 100%),linear-gradient(90deg,rgba(5,3,6,.62) 0%,rgba(5,3,6,.25) 38%,rgba(5,3,6,0) 62%),linear-gradient(180deg,rgba(5,3,6,.55) 0%,rgba(5,3,6,0) 22%,rgba(5,3,6,0) 45%,rgba(5,3,6,.9) 100%)}
+@media (max-width:640px){.film-shade{background-image:radial-gradient(120% 90% at 50% 45%,rgba(5,3,6,0) 40%,rgba(5,3,6,.72) 100%),linear-gradient(180deg,rgba(5,3,6,.55) 0%,rgba(5,3,6,0) 20%,rgba(5,3,6,.2) 42%,rgba(5,3,6,.94) 100%)}}

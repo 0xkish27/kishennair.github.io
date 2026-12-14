@@ -6,6 +6,7 @@ import { startAmbience, setAmbienceKey, setAmbienceResonance, swell, soundOn, to
 import { onTilt, haptic } from '../ui/motion.js';
 import { fogBurst } from '../three/fog.js';
 import { Relic } from '../three/relic.js';
+import { filmForJourney, filmForPage } from '../film.js';
 import { VIEWS, curTask } from './views.js';
 import { GAMEINIT } from './minigames.js';
 import { toast, sfx, burstAt } from '../ui/fx.js';
@@ -17,12 +18,12 @@ export function openApp(id){
   lastFocus=document.activeElement;
   const v=$('#veil'); v.classList.add('close');
   setTimeout(()=>{
-    fresh(id); app.style.setProperty('--accent-glow', J[id].accent); Relic.set(id); Relic.resonance(0); startAmbience(id); setAmbienceResonance(0); document.body.classList.add('app-open');
+    fresh(id); app.style.setProperty('--accent-glow', J[id].accent); Relic.set(id); Relic.resonance(0); filmForJourney(id); startAmbience(id); setAmbienceResonance(0); document.body.classList.add('app-open');
     app.hidden=false; document.body.style.overflow='hidden'; render();
     v.classList.remove('close');
   }, reduce?0:650);
 }
-export function closeApp(){ stopGame(); setAmbienceKey('landing'); Relic.unmount(); document.body.classList.remove('app-open'); app.hidden=true; document.body.style.overflow=''; clearTimer(); if(lastFocus) lastFocus.focus(); }
+export function closeApp(){ stopGame(); setAmbienceKey('landing'); Relic.unmount(); filmForPage(); document.body.classList.remove('app-open'); app.hidden=true; document.body.style.overflow=''; clearTimer(); if(lastFocus) lastFocus.focus(); }
 
 const PRE = ['brief','book','pay','paying','paid','register','seal','prologue','boon'];
 export function elapsed(){ if(!S.started) return '0:00'; const s=Math.floor((Date.now()-S.started)/1000); return `${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`; }
